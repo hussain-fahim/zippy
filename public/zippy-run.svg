@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 15 190 132" width="380" height="264"><defs>
+  <linearGradient id="lens" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3653"/><stop offset="1" stop-color="#0f0e14"/></linearGradient>
+  <clipPath id="lenses">
+    <path d="M104 61 H129 V66 Q129 79 117.5 79 H115 Q104 79 104 68 Z"/>
+    <path d="M133 61 H158 V68 Q158 79 147 79 H144.5 Q133 79 133 66 Z"/>
+  </clipPath>
+</defs><rect x="44" y="64" width="38" height="8" rx="4" fill="#fff" opacity="0.8"/><rect x="38" y="84" width="48" height="8" rx="4" fill="#fff" opacity="0.68"/><rect x="32" y="104" width="58" height="8" rx="4" fill="#fff" opacity="0.56"/><g transform="translate(0 0) rotate(0 140 110)"><g fill="none" stroke-width="4.5" stroke-linecap="round">
+      <g stroke="#3d3946" transform="rotate(33 114 112)">
+      <line x1="114" y1="112" x2="114" y2="122"/>
+      <g transform="rotate(18 114 122)"><line x1="114" y1="122" x2="114" y2="132"/>
+        <g transform="rotate(-18.05 114 132)"><ellipse cx="117.5" cy="133.5" rx="6.5" ry="3.6" fill="#3d3946" stroke="none"/></g>
+      </g></g>
+      <g stroke="#3d3946" transform="rotate(-45 102 86)">
+      <line x1="102" y1="86" x2="102" y2="96"/>
+      <g transform="rotate(-52 102 96)"><line x1="102" y1="96" x2="102" y2="105"/>
+        <circle cx="102" cy="105" r="4.6" fill="#e4e4ec" stroke-width="2.4"/></g></g></g><path d="M100 38 Q100 28 109 33 L176 71 Q185 76 176 81 L109 119 Q100 124 100 114 Z" fill="#e8323c"/>
+<g transform="rotate(14 131 68)">
+  <rect x="95" y="58.5" width="12" height="4" rx="2" fill="#141218"/>
+  <path d="M104 61 H129 V66 Q129 79 117.5 79 H115 Q104 79 104 68 Z" fill="url(#lens)"/>
+  <path d="M133 61 H158 V68 Q158 79 147 79 H144.5 Q133 79 133 66 Z" fill="url(#lens)"/>
+  <g clip-path="url(#lenses)">
+    <rect x="108" y="50" width="5" height="40" fill="#fff" opacity=".55" transform="rotate(30 110 70)"/>
+    <rect x="116" y="50" width="2.5" height="40" fill="#fff" opacity=".4" transform="rotate(30 117 70)"/>
+    <rect x="137" y="50" width="5" height="40" fill="#fff" opacity=".55" transform="rotate(30 139 70)"/>
+    <rect x="145" y="50" width="2.5" height="40" fill="#fff" opacity=".4" transform="rotate(30 146 70)"/>
+  </g>
+  <rect x="101" y="56" width="60" height="7" rx="3.5" fill="#141218"/>
+  <rect x="128" y="62" width="6" height="3" rx="1.5" fill="#141218"/>
+</g><path d="M124 92 Q135 100 147 93" stroke="#1f1d1a" stroke-width="3.5" fill="none" stroke-linecap="round"/><g fill="none" stroke-width="4.5" stroke-linecap="round">
+      <g stroke="#1f1d1a" transform="rotate(-23 130 105)">
+      <line x1="130" y1="105" x2="130" y2="117"/>
+      <g transform="rotate(12 130 117)"><line x1="130" y1="117" x2="130" y2="129"/>
+        <g transform="rotate(16.05 130 129)"><ellipse cx="133.5" cy="130.5" rx="6.5" ry="3.6" fill="#1f1d1a" stroke="none"/></g>
+      </g></g>
+      <g stroke="#1f1d1a" transform="rotate(28 156 90)">
+      <line x1="156" y1="90" x2="156" y2="99"/>
+      <g transform="rotate(-92 156 99)"><line x1="156" y1="99" x2="156" y2="108"/>
+        <circle cx="156" cy="108" r="4.6" fill="#fff" stroke-width="2.4"/></g></g></g></g></svg>
