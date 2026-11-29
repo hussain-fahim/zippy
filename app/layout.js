@@ -28,7 +28,10 @@ export default function RootLayout({ children }) {
             <img src="/zippy-icon.png" alt="" width="32" height="32" />
             Zippy
           </Link>
-          <nav>
+          <nav className="site-nav">
+            <Link href="/guide" className="nav-pill">
+              How to use
+            </Link>
             <Link href="/privacy" className="nav-pill">
               Privacy
             </Link>
@@ -38,9 +41,9 @@ export default function RootLayout({ children }) {
         {children}
 
         <footer className="site-footer">
-          <p>Zippy · Video Speed Controller for YouTube &amp; more</p>
+          <p>Zippy · Speed Controller for YouTube &amp; more</p>
           <p>
-            <Link href="/">Home</Link> · <Link href="/privacy">Privacy policy</Link>
+            <Link href="/">Home</Link> · <Link href="/guide">How to use</Link> · <Link href="/privacy">Privacy policy</Link>
           </p>
         </footer>
       </body>

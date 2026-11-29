@@ -3,6 +3,7 @@
 The website for **Zippy**, the video speed controller extension (Firefox and Chrome).
 
 - `/` — a small home page
+- `/guide` — how to use every feature, tips and an FAQ
 - `/privacy` — the privacy policy (give this address to the Chrome Web Store)
 
 Built with Next.js (App Router) and React, in plain JavaScript.
@@ -12,7 +13,9 @@ Built with Next.js (App Router) and React, in plain JavaScript.
 | Path | What it is |
 |---|---|
 | `app/layout.js` | Header, footer, font, page title |
-| `app/page.js` | Home page (fill in `STORE_LINKS` once Zippy is live) |
+| `app/page.js` | Home page |
+| `app/store-links.js` | Firefox and Chrome store links (add the Chrome one when it is live) |
+| `app/guide/page.js` | How-to guide and FAQ (the FAQ answers are in the `FAQ` list at the top) |
 | `app/privacy/page.js` | Privacy page; renders `content/privacy.md` |
 | `content/privacy.md` | The policy text: a copy of `PRIVACY.md` from the extension. Keep them the same, and update `LAST_UPDATED` in `app/privacy/page.js` when it changes. |
 | `app/globals.css` | All the styling (Zippy colours, cards, marker highlight) |

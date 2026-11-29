@@ -1,0 +1,420 @@
+import Link from "next/link";
+import { STORE_LINKS } from "../store-links";
+
+export const metadata = {
+  title: "How to use Zippy",
+  description:
+    "A quick guide to every Zippy feature: the on-video speed controls, shortcut keys, hold Z to zip, default speed, time saved, and answers to common questions.",
+};
+
+// A keyboard key, drawn like the chunky keys in the extension's popup.
+function Key({ children }) {
+  return <kbd className="key">{children}</kbd>;
+}
+
+// A copy of the on-video controls, so readers know what to look for.
+function OverlayDemo({ speed = "1.75x", left = "4:35 left", zip = false }) {
+  return (
+    <div className={zip ? "overlay-demo zip" : "overlay-demo"} aria-hidden="true">
+      <span className="od-left">{left}</span>
+      <span className="od-divider" />
+      <span className="od-btn">−</span>
+      <span className="od-speed">{speed}</span>
+      <span className="od-btn">+</span>
+    </div>
+  );
+}
+
+const CONTENTS = [
+  ["start", "Get started"],
+  ["controls", "Controls on the video"],
+  ["keys", "Shortcut keys"],
+  ["zip", "Hold Z to zip"],
+  ["default", "Default speed"],
+  ["move", "Move the controls"],
+  ["saved", "Time saved"],
+  ["tips", "Tips"],
+  ["faq", "FAQ"],
+];
+
+const MILESTONES = [
+  ["☕", "A coffee break", "5 minutes"],
+  ["📺", "A TV episode", "22 minutes"],
+  ["🎬", "A whole movie", "2 hours"],
+  ["💼", "A full workday", "8 hours"],
+  ["✈️", "A long flight", "14 hours"],
+  ["🌍", "A whole day", "24 hours"],
+  ["🏕️", "A long weekend", "3 days"],
+  ["🗓️", "A whole week", "7 days"],
+];
+
+const FAQ = [
+  {
+    q: "Is Zippy free?",
+    a: <>Yes. There are no accounts, no sign-ups and no ads.</>,
+  },
+  {
+    q: "Which sites does it work on?",
+    a: (
+      <>
+        YouTube, and other sites that use a normal HTML5 video player, including many embedded videos.
+        Some sites build their own custom players, and on those not every feature may work. If the
+        controls don&apos;t show, try the shortcut keys: they often still work.
+      </>
+    ),
+  },
+  {
+    q: "What's the fastest and slowest speed?",
+    a: (
+      <>
+        Anything from <b>0.25x</b> to <b>16x</b>. Video players usually stop at 2x; Zippy doesn&apos;t.
+      </>
+    ),
+  },
+  {
+    q: "Why does the sound go quiet at very high speeds?",
+    a: (
+      <>
+        Your browser turns the sound off when a video plays very fast (usually above about 4x),
+        because it would be too fast to follow. The picture keeps playing, and the sound comes back as
+        soon as you slow down.
+      </>
+    ),
+  },
+  {
+    q: "YouTube keeps putting my speed back to 1x. What do I do?",
+    a: (
+      <>
+        Nothing: Zippy notices when a new video starts and puts your speed back. If you want every
+        video to start faster, set a <a href="#default">default speed</a>.
+      </>
+    ),
+  },
+  {
+    q: "The shortcut keys don't do anything.",
+    a: (
+      <>
+        Click on the video first, so the page (and not the address bar) is listening to your keyboard.
+        Zippy also ignores your keys while you&apos;re typing in a search box or comment, so you can
+        type <Key>[</Key> and <Key>z</Key> normally. If another extension or the site already uses the
+        same key, pick a different one in the <b>Keys</b> tab.
+      </>
+    ),
+  },
+  {
+    q: "Does Zippy work in fullscreen?",
+    a: <>Yes. The controls and the shortcut keys work in fullscreen too.</>,
+  },
+  {
+    q: "Can I use Zippy in private or incognito windows?",
+    a: (
+      <>
+        Browsers turn extensions off in private windows unless you allow them.
+        <br />
+        <b>Firefox:</b> open <code>about:addons</code>, click Zippy, and set <b>Run in Private
+        Windows</b> to Allow.
+        <br />
+        <b>Chrome:</b> open <code>chrome://extensions</code>, click <b>Details</b> on Zippy, and turn
+        on <b>Allow in Incognito</b>.
+      </>
+    ),
+  },
+  {
+    q: "Do my settings follow me to other computers?",
+    a: (
+      <>
+        Your speed, step size and keys do, if you&apos;re signed in to Firefox or Chrome with sync
+        turned on. Your time-saved stats stay on each computer.
+      </>
+    ),
+  },
+  {
+    q: "Does slowing down make my time saved go down?",
+    a: (
+      <>
+        No. Watching below 1x simply doesn&apos;t add any time saved. Your total never goes down.
+      </>
+    ),
+  },
+  {
+    q: "Does Zippy collect my data or see what I watch?",
+    a: (
+      <>
+        No. Everything stays in your browser, and nothing is ever sent anywhere. Read the full{" "}
+        <Link href="/privacy">privacy policy</Link>.
+      </>
+    ),
+  },
+  {
+    q: "How do I remove Zippy?",
+    a: (
+      <>
+        Right-click the Zippy icon in your toolbar and choose <b>Remove Extension</b> (Firefox) or{" "}
+        <b>Remove from Chrome</b>. Your settings and time-saved stats are deleted with it.
+      </>
+    ),
+  },
+];
+
+export default function GuidePage() {
+  return (
+    <main className="page page-yellow">
+      {/* ---------- Intro ---------- */}
+      <section className="guide-hero">
+        <div>
+          <h1>
+            How to use <span className="mark">Zippy.</span>
+          </h1>
+          <p className="lead">
+            Everything Zippy can do, in a few minutes. New here? Start at the top. Looking for an answer?
+            Jump to the <a href="#faq">FAQ</a>.
+          </p>
+        </div>
+        <img className="guide-zippy" src="/zippy-wave.svg" alt="Zippy waving" />
+      </section>
+
+      <nav className="contents" aria-label="On this page">
+        {CONTENTS.map(([id, name]) => (
+          <a key={id} href={`#${id}`} className="chip-link">
+            {name}
+          </a>
+        ))}
+      </nav>
+
+      {/* ---------- Get started ---------- */}
+      <section id="start" className="guide-section">
+        <h2>Get started</h2>
+        <ol className="steps">
+          <li className="card step">
+            <span className="step-num">1</span>
+            <h3>Add Zippy to your browser</h3>
+            <p>
+              {STORE_LINKS.firefox ? (
+                <a href={STORE_LINKS.firefox}>Get it for Firefox</a>
+              ) : (
+                "Firefox: coming soon"
+              )}
+              {" · "}
+              {STORE_LINKS.chrome ? (
+                <a href={STORE_LINKS.chrome}>Get it for Chrome</a>
+              ) : (
+                "Chrome: coming soon"
+              )}
+            </p>
+          </li>
+          <li className="card step">
+            <span className="step-num">2</span>
+            <h3>Pin it to your toolbar</h3>
+            <p>
+              Click the puzzle-piece (Chrome) or extensions button (Firefox) and pin Zippy, so its
+              settings are one click away.
+            </p>
+          </li>
+          <li className="card step">
+            <span className="step-num">3</span>
+            <h3>Play any video</h3>
+            <p>
+              That&apos;s it. The first time you open Zippy, a quick welcome screen shows you the keys and
+              lets you pick a starting speed.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      {/* ---------- Controls on the video ---------- */}
+      <section id="controls" className="guide-section card guide-card">
+        <div className="split">
+          <div>
+            <h2>Controls on the video</h2>
+            <p>
+              Move your mouse over a video and Zippy&apos;s controls appear in the corner. They fade away
+              when you move off the video, or when the player hides its own controls.
+            </p>
+            <ul className="dots">
+              <li>
+                <b>− and +</b> change the speed by one step (0.25x unless you change it).
+              </li>
+              <li>
+                <b>The speed</b> in the middle is the speed you&apos;re watching at.
+              </li>
+              <li>
+                <b>Time left</b> on the left is how long the rest of the video takes at that speed, not
+                at normal speed.
+              </li>
+            </ul>
+          </div>
+          <div className="demo-stage">
+            <OverlayDemo />
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Shortcut keys ---------- */}
+      <section id="keys" className="guide-section card guide-card">
+        <h2>Shortcut keys</h2>
+        <p>Keep your hands on the keyboard. These work on any video on the page:</p>
+        <div className="key-grid">
+          <div className="key-item">
+            <Key>[</Key>
+            <span>Slower</span>
+          </div>
+          <div className="key-item">
+            <Key>]</Key>
+            <span>Faster</span>
+          </div>
+          <div className="key-item">
+            <Key>\</Key>
+            <span>Back to 1x</span>
+          </div>
+          <div className="key-item">
+            <Key>z</Key>
+            <span>Hold to zip</span>
+          </div>
+        </div>
+        <p>
+          When you press a key, the controls pop up for a moment so you can see the new speed. If there
+          are several videos, the one under your mouse changes.
+        </p>
+        <p className="note">
+          <b>Change any key:</b> open Zippy, go to the <b>Keys</b> tab, click a key and press the one you
+          want. Zippy tells you if two actions would share the same key.
+        </p>
+      </section>
+
+      {/* ---------- Hold Z to zip ---------- */}
+      <section id="zip" className="guide-section card guide-card">
+        <div className="split">
+          <div>
+            <h2>Hold Z to zip</h2>
+            <p>
+              Got to a slow bit, a long intro or a part you don&apos;t need? Hold <Key>z</Key> and the
+              video zips along at <b>5x</b>. Let go and you&apos;re straight back at your own speed.
+            </p>
+            <ul className="dots">
+              <li>
+                Want it faster? Pick <b>10x</b> under <b>Zip speed</b> in the Keys tab.
+              </li>
+              <li>Zipping only works while the video is playing. Pausing ends it.</li>
+              <li>
+                Pressed <Key>]</Key> while zipping? When you let go, you return to the new speed.
+              </li>
+            </ul>
+          </div>
+          <div className="demo-stage">
+            <OverlayDemo zip speed="5.00x" left="0:52 left" />
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Default speed ---------- */}
+      <section id="default" className="guide-section card guide-card">
+        <h2>Default speed and step size</h2>
+        <p>
+          Click the Zippy icon in your toolbar and open the <b>Speed</b> tab.
+        </p>
+        <ul className="dots">
+          <li>
+            <b>Default speed</b> is the speed every new video starts at. Set it to 1.5x and every video
+            plays at 1.5x from the start. The faster you set it, the faster Zippy runs.
+          </li>
+          <li>
+            <b>Step size</b> is how much each − / + or <Key>[</Key> <Key>]</Key> changes the speed: 0.05,
+            0.1, 0.25 or 0.5.
+          </li>
+          <li>
+            <b>Reduce animations</b> calms everything down: no running, bouncing or confetti. Zippy also
+            does this by itself if your computer is set to reduce motion.
+          </li>
+        </ul>
+      </section>
+
+      {/* ---------- Move the controls ---------- */}
+      <section id="move" className="guide-section card guide-card">
+        <h2>Move the controls</h2>
+        <p>
+          Controls covering something? Press and drag them anywhere on the video, then let go. Zippy
+          remembers the spot for each website, so YouTube can have them in one corner and another site in
+          another.
+        </p>
+        <p className="note">
+          <b>Put them back:</b> open Zippy, go to the <b>Keys</b> tab and click <b>Reset position</b>.
+        </p>
+      </section>
+
+      {/* ---------- Time saved ---------- */}
+      <section id="saved" className="guide-section card guide-card">
+        <h2>Time saved</h2>
+        <p>
+          Whenever you watch faster than 1x, Zippy adds up the time you didn&apos;t have to spend. Watch
+          10 minutes of video at 2x and you&apos;ve saved 5 minutes. Open the <b>Saved</b> tab to see:
+        </p>
+        <ul className="dots">
+          <li>
+            <b>Today</b> and <b>this week</b>, with a chart of the last 7 days
+          </li>
+          <li>
+            <b>Your streak:</b> how many days in a row you&apos;ve saved time
+          </li>
+          <li>
+            <b>All time:</b> your total, which never goes down
+          </li>
+        </ul>
+        <p>As your total grows, Zippy celebrates milestones with you:</p>
+        <div className="milestones">
+          {MILESTONES.map(([emoji, name, time]) => (
+            <div className="milestone" key={name}>
+              <span className="milestone-emoji" aria-hidden="true">
+                {emoji}
+              </span>
+              <b>{name}</b>
+              <span>{time}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ---------- Tips ---------- */}
+      <section id="tips" className="guide-section">
+        <h2>Tips</h2>
+        <div className="tips">
+          <div className="card tip">
+            <h3>Start slow, build up</h3>
+            <p>
+              New to faster videos? Try 1.25x for a few days, then 1.5x. Your ears catch up quickly,
+              and soon 1.5x or 2x feels normal.
+            </p>
+          </div>
+          <div className="card tip">
+            <h3>Speed depends on the video</h3>
+            <p>
+              Talks and tutorials are easy to follow fast. Slow down with <Key>[</Key> for tricky parts,
+              then <Key>\</Key> when you need normal speed.
+            </p>
+          </div>
+          <div className="card tip">
+            <h3>Zip instead of skipping</h3>
+            <p>
+              Skipping ahead can make you miss something. Holding <Key>z</Key> still shows you everything,
+              just much faster.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- FAQ ---------- */}
+      <section id="faq" className="guide-section">
+        <h2>Questions and answers</h2>
+        <div className="faq">
+          {FAQ.map(({ q, a }) => (
+            <details className="card faq-item" key={q}>
+              <summary>{q}</summary>
+              <div className="faq-answer">{a}</div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <p className="guide-end">Happy zipping! 🕶️</p>
+    </main>
+  );
+}

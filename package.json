@@ -2,7 +2,7 @@
   "name": "zippy-webserver",
   "version": "0.1.0",
   "private": true,
-  "description": "Website for Zippy, the video speed controller extension: home page and privacy policy.",
+  "description": "Website for Zippy, the video speed controller extension: home page, how-to guide and privacy policy.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
