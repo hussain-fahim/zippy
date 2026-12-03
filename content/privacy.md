@@ -4,13 +4,14 @@ Zippy does not collect, send or share any personal data.
 
 **What it stores, only on your own device or browser account**
 
-- **Settings**: default speed, step size and shortcut keys. These are kept in the browser's sync storage, so they follow you to other computers signed in to the same Firefox or Chrome account. They are synced by your browser, never by us.
+- **Settings**: default speed, step size, shortcut keys, zip speed, and the list of websites you turned Zippy off on (for example `twitch.tv`). These are kept in the browser's sync storage, so they follow you to other computers signed in to the same Firefox or Chrome account. They are synced by your browser, never by us.
 - **Overlay positions**: where you dragged the speed overlay, per website (for example `www.youtube.com`). Stored locally.
 - **Time saved**: a running total plus per-day totals for the last 60 days, in seconds. Stored locally.
 
 **What it does not do**
 
 - It does not track which videos you watch or which pages you visit.
+- When you open Zippy's popup, it asks the open tab for its website name (for example `www.youtube.com`) so the Sites tab can show it. This happens only inside your browser and is not saved unless you turn Zippy off on that site.
 - It does not use analytics, ads or third-party services.
 - It makes no network requests of its own.
 

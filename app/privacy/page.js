@@ -4,7 +4,7 @@ import Markdown from "react-markdown";
 
 // The policy text lives in content/privacy.md: a copy of PRIVACY.md from the
 // extension. Keep the two the same when the policy changes.
-const LAST_UPDATED = "22 November 2026";
+const LAST_UPDATED = "3 December 2026";
 
 export const metadata = {
   title: "Privacy policy",
