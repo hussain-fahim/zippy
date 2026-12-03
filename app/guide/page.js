@@ -32,6 +32,7 @@ const CONTENTS = [
   ["zip", "Hold Z to zip"],
   ["default", "Default speed"],
   ["move", "Move the controls"],
+  ["sites", "Turn off on a site"],
   ["saved", "Time saved"],
   ["tips", "Tips"],
   ["faq", "FAQ"],
@@ -52,6 +53,16 @@ const FAQ = [
   {
     q: "Is Zippy free?",
     a: <>Yes. There are no accounts, no sign-ups and no ads.</>,
+  },
+  {
+    q: "Can I turn Zippy off on some sites?",
+    a: (
+      <>
+        Yes. Open Zippy, go to the <b>Sites</b> tab and flip the switch for the site you&apos;re on, or
+        type in any site. Zippy then stays completely out of the way there. See{" "}
+        <a href="#sites">Turn Zippy off on a site</a>.
+      </>
+    ),
   },
   {
     q: "Which sites does it work on?",
@@ -123,7 +134,7 @@ const FAQ = [
     q: "Do my settings follow me to other computers?",
     a: (
       <>
-        Your speed, step size and keys do, if you&apos;re signed in to Firefox or Chrome with sync
+        Your speed, step size, keys and turned-off sites do, if you&apos;re signed in to Firefox or Chrome with sync
         turned on. Your time-saved stats stay on each computer.
       </>
     ),
@@ -342,6 +353,34 @@ export default function GuidePage() {
       </section>
 
       {/* ---------- Time saved ---------- */}
+      {/* ---------- Turn off on a site ---------- */}
+      <section id="sites" className="guide-section card guide-card">
+        <h2>Turn Zippy off on a site</h2>
+        <p>
+          Don&apos;t want Zippy on a particular site? Click the Zippy icon in your toolbar and open the{" "}
+          <b>Sites</b> tab.
+        </p>
+        <ul className="dots">
+          <li>
+            <b>The site you&apos;re on</b> is at the top, with a switch. Turn it off and the controls
+            disappear straight away. You don&apos;t need to reload the page.
+          </li>
+          <li>
+            <b>Add any other site</b> by typing it in, like <code>example.com</code>, and pressing{" "}
+            <b>Add</b>.
+          </li>
+          <li>
+            <b>Changed your mind?</b> Press <b>×</b> next to a site in the list, or <b>Turn on</b> at the
+            top of the popup, and Zippy is back.
+          </li>
+        </ul>
+        <p>
+          On a turned-off site, videos play just as the site made them: no controls, and Zippy leaves
+          your keys alone. Turning off <code>youtube.com</code> also covers <code>www.youtube.com</code>,{" "}
+          <code>m.youtube.com</code> and videos embedded in it.
+        </p>
+      </section>
+
       <section id="saved" className="guide-section card guide-card">
         <h2>Time saved</h2>
         <p>
