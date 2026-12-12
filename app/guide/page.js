@@ -4,7 +4,7 @@ import { STORE_LINKS } from "../store-links";
 export const metadata = {
   title: "How to use Zippy",
   description:
-    "A quick guide to every Zippy feature: the on-video speed controls, shortcut keys, hold Z to zip, default speed, time saved, and answers to common questions.",
+    "A quick guide to every Zippy feature: the on-video speed controls, shortcut keys, hold Z to zip, default speed, dark mode and your own icon, time saved, and answers to common questions.",
 };
 
 // A keyboard key, drawn like the chunky keys in the extension's popup.
@@ -32,6 +32,7 @@ const CONTENTS = [
   ["zip", "Hold Z to zip"],
   ["default", "Default speed"],
   ["move", "Move the controls"],
+  ["look", "Make it yours"],
   ["sites", "Turn off on a site"],
   ["saved", "Time saved"],
   ["tips", "Tips"],
@@ -134,7 +135,7 @@ const FAQ = [
     q: "Do my settings follow me to other computers?",
     a: (
       <>
-        Your speed, step size, keys and turned-off sites do, if you&apos;re signed in to Firefox or Chrome with sync
+        Your speed, step size, keys, look and turned-off sites do, if you&apos;re signed in to Firefox or Chrome with sync
         turned on. Your time-saved stats stay on each computer.
       </>
     ),
@@ -225,8 +226,8 @@ export default function GuidePage() {
             <span className="step-num">3</span>
             <h3>Play any video</h3>
             <p>
-              That&apos;s it. The first time you open Zippy, a quick welcome screen shows you the keys and
-              lets you pick a starting speed.
+              That&apos;s it. The first time you open Zippy, a quick four-step welcome lets you pick a
+              starting speed and your look, shows you the keys, and reminds you to pin it.
             </p>
           </li>
         </ol>
@@ -253,6 +254,10 @@ export default function GuidePage() {
                 at normal speed.
               </li>
             </ul>
+            <p>
+              Prefer them lighter? Pick the frosted white style, or auto to match your computer, in{" "}
+              <a href="#look">Make it yours</a>.
+            </p>
           </div>
           <div className="demo-stage">
             <OverlayDemo />
@@ -333,8 +338,8 @@ export default function GuidePage() {
             0.1, 0.25 or 0.5.
           </li>
           <li>
-            <b>Reduce animations</b> calms everything down: no running, bouncing or confetti. Zippy also
-            does this by itself if your computer is set to reduce motion.
+            <b>This video</b>, at the top, shows the video playing in your tab: its speed, how long is
+            left at that speed, how much quicker that is than 1x, and the time saved on it so far.
           </li>
         </ul>
       </section>
@@ -352,7 +357,31 @@ export default function GuidePage() {
         </p>
       </section>
 
-      {/* ---------- Time saved ---------- */}
+      {/* ---------- Make it yours ---------- */}
+      <section id="look" className="guide-section card guide-card">
+        <h2>Make it yours</h2>
+        <p>
+          Open Zippy and tap the <b>Zippy logo</b> at the top left.
+        </p>
+        <ul className="dots">
+          <li>
+            <b>Your icon:</b> fast-forward arrows or a Z, in 12 colours or 6 fun styles. Your toolbar
+            button changes to match, and the popup takes on your icon&apos;s colours.
+          </li>
+          <li>
+            <b>Popup:</b> light, dark, or auto to follow your computer. The sun/moon button at the top
+            right of the popup switches between light and dark too.
+          </li>
+          <li>
+            <b>Controls:</b> the on-video controls in dark glass, frosted white, or auto.
+          </li>
+          <li>
+            <b>Reduce animations</b> calms everything down: no running, bouncing or sliding. Zippy also
+            does this by itself if your computer is set to reduce motion.
+          </li>
+        </ul>
+      </section>
+
       {/* ---------- Turn off on a site ---------- */}
       <section id="sites" className="guide-section card guide-card">
         <h2>Turn Zippy off on a site</h2>
@@ -381,6 +410,7 @@ export default function GuidePage() {
         </p>
       </section>
 
+      {/* ---------- Time saved ---------- */}
       <section id="saved" className="guide-section card guide-card">
         <h2>Time saved</h2>
         <p>
@@ -389,13 +419,14 @@ export default function GuidePage() {
         </p>
         <ul className="dots">
           <li>
-            <b>Today</b> and <b>this week</b>, with a chart of the last 7 days
+            <b>This week</b> as a chart: hover a day to see its time.
+            It also shows how you compare with last week.
           </li>
           <li>
-            <b>Your streak:</b> how many days in a row you&apos;ve saved time
+            <b>What it&apos;s worth:</b> your week as something real, like &quot;That&apos;s 7 TV episodes&quot;
           </li>
           <li>
-            <b>All time:</b> your total, which never goes down
+            <b>Today</b> and <b>All time</b>: your total never goes down
           </li>
         </ul>
         <p>As your total grows, Zippy celebrates milestones with you:</p>

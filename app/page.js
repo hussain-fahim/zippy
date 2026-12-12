@@ -5,7 +5,7 @@ const FEATURES = [
   { id: "controls", emoji: "🎛️", title: "Controls on the video", text: "− and + right on the player, the current speed, and how long is left at that speed." },
   { id: "keys", emoji: "⌨️", title: "Shortcut keys", text: "[ slower, ] faster, \\ back to 1x. Change them to whatever you like." },
   { id: "zip", emoji: "⏩", title: "Hold Z to zip", text: "Zip through slow or unwanted parts at 5x or 10x. Let go to carry on at your speed." },
-  { id: "saved", emoji: "⏱️", title: "Time saved", text: "See the time you've saved, with a day streak and milestones along the way." },
+  { id: "saved", emoji: "⏱️", title: "Time saved", text: "See the time you've saved, with a weekly chart and milestones along the way." },
 ];
 
 export default function Home() {
@@ -40,7 +40,7 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <img className="hero-zippy" src="/zippy-run.svg" alt="Zippy, a red play button in sunglasses, running" />
+        <img className="hero-zippy" src="/zippy-run.svg" alt="Zippy, a pink speed blob in sunglasses, running" />
       </section>
 
       <section className="features">
