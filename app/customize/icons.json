@@ -1,0 +1,78 @@
+{
+  "colours": [
+    [
+      "cherry-candy",
+      "Cherry candy"
+    ],
+    [
+      "sunset",
+      "Sunset"
+    ],
+    [
+      "flame",
+      "Flame"
+    ],
+    [
+      "twilight",
+      "Twilight"
+    ],
+    [
+      "berry",
+      "Berry"
+    ],
+    [
+      "bubblegum",
+      "Bubblegum"
+    ],
+    [
+      "cosmic",
+      "Cosmic"
+    ],
+    [
+      "midnight-rose",
+      "Midnight rose"
+    ],
+    [
+      "lagoon",
+      "Lagoon"
+    ],
+    [
+      "blueberry",
+      "Blueberry"
+    ],
+    [
+      "mint",
+      "Mint breeze"
+    ],
+    [
+      "lime",
+      "Lime splash"
+    ]
+  ],
+  "fun": [
+    [
+      "galaxy",
+      "Galaxy"
+    ],
+    [
+      "neon",
+      "Neon"
+    ],
+    [
+      "unicorn",
+      "Unicorn"
+    ],
+    [
+      "disco",
+      "Disco"
+    ],
+    [
+      "aurora",
+      "Aurora"
+    ],
+    [
+      "fire-ice",
+      "Fire & ice"
+    ]
+  ]
+}

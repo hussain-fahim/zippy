@@ -255,6 +255,10 @@ export default function GuidePage() {
               </li>
             </ul>
             <p>
+              On small videos, like YouTube&apos;s homepage previews or the miniplayer, the controls
+              shrink to just the speed, so they don&apos;t cover the picture. Hover over it to get − and +.
+            </p>
+            <p>
               Prefer them lighter? Pick the frosted white style, or auto to match your computer, in{" "}
               <a href="#look">Make it yours</a>.
             </p>
@@ -380,6 +384,9 @@ export default function GuidePage() {
             does this by itself if your computer is set to reduce motion.
           </li>
         </ul>
+        <p className="note">
+          <b>See them all:</b> <Link href="/customize">try every look</Link> before you pick one.
+        </p>
       </section>
 
       {/* ---------- Turn off on a site ---------- */}

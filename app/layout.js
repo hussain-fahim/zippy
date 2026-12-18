@@ -32,6 +32,9 @@ export default function RootLayout({ children }) {
             <Link href="/guide" className="nav-pill">
               How to use
             </Link>
+            <Link href="/customize" className="nav-pill">
+              Customize
+            </Link>
             <Link href="/privacy" className="nav-pill">
               Privacy
             </Link>
@@ -43,7 +46,8 @@ export default function RootLayout({ children }) {
         <footer className="site-footer">
           <p>Zippy · Speed Controller for YouTube &amp; more</p>
           <p>
-            <Link href="/">Home</Link> · <Link href="/guide">How to use</Link> · <Link href="/privacy">Privacy policy</Link>
+            <Link href="/">Home</Link> · <Link href="/guide">How to use</Link> · <Link href="/customize">Customize</Link> ·{" "}
+            <Link href="/privacy">Privacy policy</Link>
           </p>
         </footer>
       </body>
