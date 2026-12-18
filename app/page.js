@@ -56,8 +56,8 @@ export default function Home() {
       <section className="home-hero">
         <div className="home-wrap hero-grid">
           <div className="hero-copy">
-            <Link className="hero-badge" href="/whats-new#v1-4-0">
-              <b>NEW</b> Version 1.4: make Zippy yours →
+            <Link className="hero-badge" href="/whats-new#v1-5-0">
+              <b>NEW</b> Version 1.5: pick your controls&apos; size →
             </Link>
             <h1>
               Watch videos at <span className="yellow">your</span> speed.

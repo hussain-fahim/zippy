@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- Picture for the What's new page, version 1.5.0 (1280x800).
+     Render: Chrome --headless --window-size=1280,800 --screenshot, then save as public/whats-new/sizes.jpg -->
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family: N; src: url("../app/fonts/Nunito-Variable.ttf"); font-weight: 200 1000; }
+* { box-sizing: border-box; }
+body { margin: 0; width: 1280px; height: 800px; overflow: hidden; position: relative; background: #2f5fe8; font-family: N, sans-serif; color: #fff; }
+.c1, .c2 { position: absolute; border-radius: 50%; background: rgba(255,255,255,.08); }
+.c1 { width: 1200px; height: 1200px; right: -420px; bottom: -700px; }
+.c2 { width: 800px; height: 800px; right: -220px; bottom: -520px; }
+h1 { position: absolute; left: 80px; top: 92px; margin: 0; font-size: 76px; line-height: 1.02; font-weight: 900; letter-spacing: -1px; }
+h1 span { display: inline-block; background: #fff; color: #1f1d1a; border-radius: 14px; padding: 0 16px 6px; margin-top: 8px; }
+p { position: absolute; left: 80px; top: 300px; margin: 0; width: 470px; font-size: 25px; line-height: 1.4; font-weight: 700; opacity: .92; }
+.videos { position: absolute; right: 70px; top: 70px; display: flex; flex-direction: column; gap: 26px; }
+.v { position: relative; width: 560px; height: 196px; border-radius: 18px; overflow: hidden; background: linear-gradient(135deg, #1d2b5c, #4a3aa8 55%, #c0508a); box-shadow: 0 20px 50px rgba(10,20,80,.35); }
+.v .lbl { position: absolute; left: 22px; bottom: 20px; font-size: 22px; font-weight: 900; }
+.vc { position: absolute; top: 16px; right: 16px; display: flex; align-items: center; gap: 9px; height: 46px; padding: 0 7px 0 16px; border-radius: 999px; background: rgba(20,18,24,.74); box-shadow: 0 4px 14px rgba(0,0,0,.25); font-weight: 700; white-space: nowrap; }
+.vc .l { display: flex; align-items: center; gap: 10px; font-size: 15px; opacity: .85; }
+.vc .l::after { content: ""; width: 1.5px; height: 22px; background: rgba(255,255,255,.25); }
+.vc b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.16); font-size: 22px; }
+.vc .s { min-width: 62px; text-align: center; font-size: 20px; font-weight: 900; }
+.vc.simple { padding: 0 7px; }
+.vc.mini { height: 38px; padding: 0 15px; }
+.vc.mini .s { min-width: 0; font-size: 17px; }
+</style></head><body>
+<div class="c1"></div><div class="c2"></div>
+<h1>Pick your<br><span>size.</span></h1>
+<p>Full, simple or mini: tap the Zippy logo, then Appearance → Size.</p>
+<div class="videos">
+  <div class="v"><div class="vc"><span class="l">7:19 left</span><b>−</b><span class="s">1.75x</span><b>+</b></div><span class="lbl">Full</span></div>
+  <div class="v"><div class="vc simple"><b>−</b><span class="s">1.75x</span><b>+</b></div><span class="lbl">Simple</span></div>
+  <div class="v"><div class="vc mini"><span class="s">1.75x</span></div><span class="lbl">Mini</span></div>
+</div>
+</body></html>

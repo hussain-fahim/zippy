@@ -12,6 +12,33 @@ export const metadata = pageMeta(
 // extension's STORE_LISTING.md.
 const VERSIONS = [
   {
+    version: "1.5.0",
+    date: "December 2026",
+    intro: "Controls that fit: pick their size, and they shrink on small videos.",
+    highlights: [
+      {
+        title: "Pick your size",
+        text: (
+          <>
+            The on-video controls now come in three sizes: full (with the time left), simple (just − speed
+            +) or mini (just the speed; hover over it for − and +). Tap the Zippy logo, then Appearance →
+            Size. <Link href="/customize#size">Try them all</Link>.
+          </>
+        ),
+        image: "/whats-new/sizes.jpg",
+        alt: "The on-video controls in full, simple and mini sizes",
+      },
+    ],
+    more: [
+      "On small videos, like YouTube's homepage previews, Shorts and the miniplayer, the controls shrink to a small speed badge at the top centre",
+      "\"See every look\" in the icon panel opens a page showing every icon, style and size",
+      "After an update, a small \"New in…\" button in the popup shows what's changed",
+    ],
+    fixes: [
+      "The Saved tab's chart no longer replays its animation every few seconds while a video plays",
+    ],
+  },
+  {
     version: "1.4.0",
     date: "December 2026",
     intro: "A fresh look, and lots of ways to make Zippy yours.",
@@ -21,7 +48,7 @@ const VERSIONS = [
         text: (
           <>
             Tap the Zippy logo in the popup to pick your icon (fast-forward or a Z, in 12 colours or 6 fun
-            styles), a light, dark or auto popup, and the style and size of the on-video controls.{" "}
+            styles), a light, dark or auto popup, and the style of the on-video controls.{" "}
             <Link href="/customize">See every look</Link>.
           </>
         ),
@@ -44,8 +71,6 @@ const VERSIONS = [
     more: [
       "Dark mode, plus light or auto, with a sun/moon button at the top of the popup",
       "Frosted white controls for bright videos, or auto to match your computer",
-      "Controls in three sizes: full, simple (no time left) or mini (just the speed)",
-      "On small videos, like YouTube's homepage previews and the miniplayer, the controls shrink to a small speed badge",
       "A new four-step welcome: your starting speed, your look, the keys, and pinning Zippy",
       "A new icon, and Zippy is now a speed blob in sunglasses",
       "The popup feels more alive: keys press down, buttons lift, and choices slide",
