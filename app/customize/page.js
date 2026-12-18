@@ -1,11 +1,12 @@
 import Link from "next/link";
 import Customize from "./Customize";
+import { pageMeta } from "../site";
 
-export const metadata = {
-  title: "Make Zippy yours",
-  description:
-    "Every way to customize Zippy: your icon's shape and colour, a light or dark popup, and the style and size of the on-video controls. Try each one here.",
-};
+export const metadata = pageMeta(
+  "Make Zippy yours",
+  "Every way to customize Zippy: your icon's shape and colour, a light or dark popup, and the style and size of the on-video controls. Try each one here.",
+  "/customize",
+);
 
 const CONTENTS = [
   ["icon", "Your icon"],

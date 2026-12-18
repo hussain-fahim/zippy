@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- The link preview picture (1200x630) shown when the site is shared.
+     Render: see render-og.sh. Output: app/opengraph-image.png + app/twitter-image.png -->
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family: N; src: url("../app/fonts/Nunito-Variable.ttf"); font-weight: 200 1000; }
+* { box-sizing: border-box; }
+body { margin: 0; width: 1200px; height: 630px; overflow: hidden; position: relative; background: #2f5fe8; font-family: N, sans-serif; color: #fff; }
+.dome { position: absolute; border-radius: 50%; }
+.d1 { width: 900px; height: 900px; right: -260px; bottom: -520px; background: rgba(255,255,255,.08); }
+.d2 { width: 640px; height: 640px; right: -130px; bottom: -390px; background: rgba(255,255,255,.08); }
+.brand { position: absolute; left: 80px; top: 64px; display: flex; align-items: center; gap: 14px; font-size: 34px; font-weight: 900; }
+.brand img { width: 56px; height: 56px; border-radius: 14px; }
+h1 { position: absolute; left: 80px; top: 170px; margin: 0; font-size: 86px; line-height: 1.04; font-weight: 900; letter-spacing: -1px; }
+h1 .y { color: #f6c143; }
+p { position: absolute; left: 80px; top: 375px; margin: 0; width: 640px; font-size: 28px; line-height: 1.35; font-weight: 700; color: rgba(255,255,255,.9); }
+.pill { position: absolute; left: 80px; bottom: 70px; display: flex; align-items: center; gap: 10px; padding: 7px 8px 7px 18px; border-radius: 999px; background: rgba(20,18,24,.78); box-shadow: 0 8px 24px rgba(0,0,0,.3); font-weight: 700; }
+.pill .left { font-size: 18px; opacity: .85; display: flex; align-items: center; gap: 12px; }
+.pill .left::after { content: ""; width: 1.5px; height: 26px; background: rgba(255,255,255,.25); }
+.pill b.btn { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.16); font-size: 26px; font-weight: 800; }
+.pill .sp { min-width: 76px; text-align: center; font-size: 24px; font-weight: 900; }
+.tag { position: absolute; left: 400px; bottom: 82px; font-size: 22px; font-weight: 800; color: rgba(255,255,255,.85); }
+.zippy { position: absolute; right: 70px; top: 150px; width: 400px; }
+</style></head><body>
+<div class="dome d1"></div><div class="dome d2"></div>
+<div class="brand"><img src="../public/zippy-icon.png" alt="">Zippy</div>
+<h1>Watch videos<br>at <span class="y">your</span> speed.</h1>
+<p>Speed controls right on the video, on YouTube and other sites. For Firefox and Chrome.</p>
+<div class="pill"><span class="left">4:35 left</span><b class="btn">−</b><span class="sp">1.75x</span><b class="btn">+</b></div>
+<span class="tag">Free · no tracking</span>
+<img class="zippy" src="../public/zippy-run.svg" alt="">
+</body></html>

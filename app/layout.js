@@ -1,6 +1,8 @@
 import Link from "next/link";
 import localFont from "next/font/local";
 import "./globals.css";
+import { SITE_URL } from "./site";
+import { STORE_LINKS } from "./store-links";
 
 // Nunito, the same font as the extension (bundled, SIL Open Font License: fonts/OFL.txt).
 const nunito = localFont({
@@ -10,18 +12,31 @@ const nunito = localFont({
   variable: "--font-nunito",
 });
 
+const DESCRIPTION =
+  "Zippy lets you control the speed of videos on YouTube and other sites: on-video controls, shortcut keys, a default speed and time-saved stats.";
+
+// The link preview picture is app/opengraph-image.png (made from design/og-image.html).
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Zippy · Video Speed Controller",
     template: "%s · Zippy",
   },
-  description:
-    "Zippy lets you control the speed of videos on YouTube and other sites: on-video controls, shortcut keys, a default speed and time-saved stats.",
+  description: DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Zippy · Watch videos at your speed",
+    description: DESCRIPTION,
+    url: "/",
+    siteName: "Zippy",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image", title: "Zippy · Watch videos at your speed", description: DESCRIPTION },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={nunito.variable}>
+    <html lang="en" className={nunito.variable} data-scroll-behavior="smooth">
       <body>
         <header className="site-header">
           <Link href="/" className="brand">
@@ -29,15 +44,21 @@ export default function RootLayout({ children }) {
             Zippy
           </Link>
           <nav className="site-nav">
-            <Link href="/guide" className="nav-pill">
+            <Link href="/guide" className="nav-link">
               How to use
             </Link>
-            <Link href="/customize" className="nav-pill">
+            <Link href="/customize" className="nav-link">
               Customize
             </Link>
-            <Link href="/privacy" className="nav-pill">
-              Privacy
+            <Link href="/whats-new" className="nav-link">
+              What&apos;s new
             </Link>
+            {STORE_LINKS.firefox && (
+              <a href={STORE_LINKS.firefox} className="nav-cta">
+                <span className="browser-dot firefox" aria-hidden="true" />
+                Add to Firefox
+              </a>
+            )}
           </nav>
         </header>
 
@@ -47,6 +68,7 @@ export default function RootLayout({ children }) {
           <p>Zippy · Speed Controller for YouTube &amp; more</p>
           <p>
             <Link href="/">Home</Link> · <Link href="/guide">How to use</Link> · <Link href="/customize">Customize</Link> ·{" "}
+            <Link href="/whats-new">What&apos;s new</Link> ·{" "}
             <Link href="/privacy">Privacy policy</Link>
           </p>
         </footer>

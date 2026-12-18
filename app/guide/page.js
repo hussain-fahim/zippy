@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { STORE_LINKS } from "../store-links";
+import { pageMeta } from "../site";
 
-export const metadata = {
-  title: "How to use Zippy",
-  description:
-    "A quick guide to every Zippy feature: the on-video speed controls, shortcut keys, hold Z to zip, default speed, dark mode and your own icon, time saved, and answers to common questions.",
-};
+export const metadata = pageMeta(
+  "How to use Zippy",
+  "A quick guide to every Zippy feature: the on-video speed controls, shortcut keys, hold Z to zip, default speed, dark mode and your own icon, time saved, and answers to common questions.",
+  "/guide",
+);
 
 // A keyboard key, drawn like the chunky keys in the extension's popup.
 function Key({ children }) {
@@ -378,6 +379,10 @@ export default function GuidePage() {
           </li>
           <li>
             <b>Controls:</b> the on-video controls in dark glass, frosted white, or auto.
+          </li>
+          <li>
+            <b>Size:</b> full (with the time left), simple (just − speed +), or mini (just the speed:
+            hover over it for − and +).
           </li>
           <li>
             <b>Reduce animations</b> calms everything down: no running, bouncing or sliding. Zippy also

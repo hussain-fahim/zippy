@@ -1,15 +1,17 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import Markdown from "react-markdown";
+import { pageMeta } from "../site";
 
 // The policy text lives in content/privacy.md: a copy of PRIVACY.md from the
 // extension. Keep the two the same when the policy changes.
-const LAST_UPDATED = "11 December 2026";
+const LAST_UPDATED = "18 December 2026";
 
-export const metadata = {
-  title: "Privacy policy",
-  description: "Zippy's privacy policy: Zippy does not collect, send or share any personal data.",
-};
+export const metadata = pageMeta(
+  "Privacy policy",
+  "Zippy's privacy policy: Zippy does not collect, send or share any personal data.",
+  "/privacy",
+);
 
 export default async function PrivacyPage() {
   const markdown = await fs.readFile(path.join(process.cwd(), "content", "privacy.md"), "utf8");
