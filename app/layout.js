@@ -44,15 +44,17 @@ export default function RootLayout({ children }) {
             Zippy
           </Link>
           <nav className="site-nav">
-            <Link href="/guide" className="nav-link">
-              How to use
-            </Link>
-            <Link href="/customize" className="nav-link">
-              Customize
-            </Link>
-            <Link href="/whats-new" className="nav-link">
-              What&apos;s new
-            </Link>
+            <div className="nav-links">
+              <Link href="/guide" className="nav-link">
+                How to use
+              </Link>
+              <Link href="/customize" className="nav-link">
+                Customize
+              </Link>
+              <Link href="/whats-new" className="nav-link">
+                What&apos;s new
+              </Link>
+            </div>
             {STORE_LINKS.firefox && (
               <a href={STORE_LINKS.firefox} className="nav-cta">
                 <span className="browser-dot firefox" aria-hidden="true" />

@@ -10,7 +10,10 @@ function StoreButton({ store, name, style = "dark", label }) {
     return (
       <span className="btn soon">
         <span className={`browser-dot ${store}`} aria-hidden="true" />
-        {name}: coming soon
+        <span className="soon-label">
+          {name}
+          <span className="soon-colon">:</span> <small>coming soon</small>
+        </span>
       </span>
     );
   }

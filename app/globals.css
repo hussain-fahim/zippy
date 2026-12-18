@@ -278,10 +278,13 @@ body:has(.page-pink) .site-footer {
 
 .site-nav {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-end;
-  gap: 6px 26px;
+  gap: 26px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 26px;
 }
 
 .nav-link {
@@ -1382,6 +1385,7 @@ body:has(.home) .site-footer {
 /* Hero */
 .home-hero {
   position: relative;
+  margin-top: -1px; /* tuck under the header, so no hairline shows between them */
   overflow: hidden;
   padding: 34px 0 120px;
   background: var(--blue);
@@ -2012,15 +2016,6 @@ body:has(.home) .site-footer {
 }
 
 @media (max-width: 640px) {
-  body:has(.home) .site-header {
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .site-nav {
-    justify-content: flex-start;
-  }
-
   .home-vis {
     height: 340px;
   }
@@ -2040,6 +2035,124 @@ body:has(.home) .site-footer {
   .vis-icons img {
     width: 56px;
     height: 56px;
+  }
+}
+
+/* ---------- Phones: header and store buttons ----------
+   Header: logo and a smaller "Add to Firefox" on one line, the page links in a
+   rounded bar below. Store buttons: Firefox full width, the "coming soon"
+   ones side by side with "coming soon" in small text under the name. */
+.btn.soon small {
+  font: inherit;
+}
+
+@media (max-width: 700px) {
+  .site-header,
+  body:has(.home) .site-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "brand cta"
+      "links links";
+    align-items: center;
+    gap: 14px 12px;
+    padding: 18px 20px 0;
+  }
+
+  .site-header .brand {
+    grid-area: brand;
+  }
+
+  .site-nav {
+    display: contents;
+  }
+
+  .nav-cta {
+    grid-area: cta;
+    gap: 7px;
+    height: 38px;
+    padding: 0 14px;
+    font-size: 14px;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.14);
+  }
+
+  .nav-cta .browser-dot {
+    width: 18px;
+    height: 18px;
+  }
+
+  .nav-links {
+    grid-area: links;
+    justify-content: space-around;
+    gap: 6px;
+    padding: 9px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  body:has(.page-sky) .nav-links,
+  body:has(.page-yellow) .nav-links,
+  body:has(.page-pink) .nav-links {
+    background: rgba(255, 255, 255, 0.55);
+  }
+
+  .nav-link {
+    font-size: 15px;
+  }
+
+  .home-wrap {
+    padding: 0 20px;
+  }
+
+  /* start the hero's background circles lower, so they don't meet the header */
+  .home-hero::before {
+    top: 300px;
+  }
+
+  .home-hero::after {
+    top: 520px;
+  }
+
+  .hero-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .hero-buttons .btn {
+    justify-content: center;
+  }
+
+  .hero-buttons .btn:not(.soon) {
+    grid-column: 1 / -1;
+  }
+
+  .hero-buttons .btn.soon {
+    justify-content: flex-start;
+    height: 52px;
+    padding: 0 14px;
+    font-size: 15px;
+  }
+
+  .soon-label {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .soon-colon {
+    display: none;
+  }
+
+  .btn.soon small {
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0.8;
+  }
+
+  /* a lone store button (the closing section) stays its natural width */
+  .home-final .hero-buttons {
+    display: flex;
   }
 }
 
