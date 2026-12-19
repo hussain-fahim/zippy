@@ -1,29 +1,6 @@
 import Link from "next/link";
-import { STORE_LINKS } from "./store-links";
 import HeroShot from "./HeroShot";
-
-// A store button: a link when Zippy is in that store, otherwise "coming soon".
-// (Safari isn't in store-links.js yet, so it always says "coming soon".)
-function StoreButton({ store, name, style = "dark", label }) {
-  const link = STORE_LINKS[store];
-  if (!link) {
-    return (
-      <span className="btn soon">
-        <span className={`browser-dot ${store}`} aria-hidden="true" />
-        <span className="soon-label">
-          {name}
-          <span className="soon-colon">:</span> <small>coming soon</small>
-        </span>
-      </span>
-    );
-  }
-  return (
-    <a className={`btn ${style}`} href={link}>
-      <span className={`browser-dot ${store}`} aria-hidden="true" />
-      {label || `Add to ${name}`}
-    </a>
-  );
-}
+import { HeroStoreButtons, FinalStoreButtons } from "./stores";
 
 const STEPS = [
   ["Add Zippy", "One click from your browser's add-on store. Pin it to your toolbar."],
@@ -56,8 +33,8 @@ export default function Home() {
       <section className="home-hero">
         <div className="home-wrap hero-grid">
           <div className="hero-copy">
-            <Link className="hero-badge" href="/whats-new#v1-5-0">
-              <b>NEW</b> Version 1.5: pick your controls&apos; size →
+            <Link className="hero-badge" href="/whats-new#v1-6-0">
+              <b>NEW</b> Version 1.6: a favourite speed key →
             </Link>
             <h1>
               Watch videos at <span className="yellow">your</span> speed.
@@ -66,11 +43,8 @@ export default function Home() {
               Speed controls right on the video, shortcut keys, and a hold-to-zip key, on YouTube and other
               sites.
             </p>
-            <div className="hero-buttons">
-              <StoreButton store="firefox" name="Firefox" label="Add to Firefox, it's free" />
-              <StoreButton store="chrome" name="Chrome" />
-              <StoreButton store="safari" name="Safari" />
-            </div>
+            {/* the button for your browser (see stores.js) */}
+            <HeroStoreButtons />
             <ul className="hero-trust">
               <li>Free</li>
               <li>No account</li>
@@ -175,6 +149,9 @@ export default function Home() {
               5x or 10x. Let go and you&apos;re back at your own speed.
             </p>
             <ul className="home-points">
+              <li>
+                Press <kbd className="key">g</kbd> for your favourite speed
+              </li>
               <li>Change any key in the popup</li>
               <li>Works in fullscreen</li>
               <li>Ignores you while you&apos;re typing</li>
@@ -252,15 +229,7 @@ export default function Home() {
         <section className="home-final">
           <div>
             <h2>Ready to watch at your speed?</h2>
-            <p>
-              {STORE_LINKS.chrome
-                ? "Free for Firefox and Chrome. Safari is coming soon."
-                : "Free for Firefox. Chrome and Safari are coming soon."}
-            </p>
-            <div className="hero-buttons">
-              <StoreButton store="firefox" name="Firefox" style="light" />
-              {STORE_LINKS.chrome && <StoreButton store="chrome" name="Chrome" style="light" />}
-            </div>
+            <FinalStoreButtons />
           </div>
           <img src="/zippy-wave.svg" alt="Zippy waving" />
         </section>

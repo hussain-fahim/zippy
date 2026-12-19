@@ -12,6 +12,44 @@ export const metadata = pageMeta(
 // extension's STORE_LISTING.md.
 const VERSIONS = [
   {
+    version: "1.6.0",
+    date: "December 2026",
+    intro: "Your favourite speed on one key, a new Style tab, and finer control over every press.",
+    highlights: [
+      {
+        title: "Your favourite speed",
+        text: (
+          <>
+            Press G to jump straight to your favourite speed, and press it again to go back to the speed you
+            were at. Pick it in the Keys tab: change it by 0.05, or type any speed.{" "}
+            <Link href="/guide#favourite">How it works</Link>.
+          </>
+        ),
+        image: "/whats-new/favourite.jpg",
+        alt: "The Keys tab with the new Favourite speed row, and the controls on a video showing ★ 2.50x",
+      },
+      {
+        title: "A new Style tab",
+        text: (
+          <>
+            Your icon, its colours, and how the popup and the controls look now have their own tab. Tapping
+            the Zippy logo opens it too. <Link href="/customize">See every look</Link>.
+          </>
+        ),
+        image: "/whats-new/style.jpg",
+        alt: "The new Style tab, and the Speed tab with the step slider",
+      },
+    ],
+    more: [
+      "A slider sets how much each press of − / + or [ ] changes the speed, anywhere from 0.05x to 1x",
+      "\"New videos start at\" is now called \"Default speed\"",
+    ],
+    fixes: [
+      "Clicking near the edge of − or + on the video now always changes the speed",
+      "Buttons in the popup respond to presses right up to their edges",
+    ],
+  },
+  {
     version: "1.5.0",
     date: "December 2026",
     intro: "Controls that fit: pick their size, and they shrink on small videos.",

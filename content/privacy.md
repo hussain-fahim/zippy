@@ -4,7 +4,7 @@ Zippy does not collect, send or share any personal data.
 
 **What it stores, only on your own device or browser account**
 
-- **Settings**: default speed, step size, shortcut keys, zip speed, your chosen icon and look (light or dark popup, the style and size of the on-video controls, reduce animations), and the list of websites you turned Zippy off on (for example `twitch.tv`). These are kept in the browser's sync storage, so they follow you to other computers signed in to the same Firefox or Chrome account. They are synced by your browser, never by us.
+- **Settings**: default speed, favourite speed, step size, shortcut keys, zip speed, your chosen icon and look (light or dark popup, the style and size of the on-video controls, reduce animations), and the list of websites you turned Zippy off on (for example `twitch.tv`). These are kept in the browser's sync storage, so they follow you to other computers signed in to the same Firefox or Chrome account. They are synced by your browser, never by us.
 - **Overlay positions**: where you dragged the speed overlay, per website (for example `www.youtube.com`). Stored locally.
 - **Time saved**: a running total plus per-day totals for the last 60 days, in seconds. Stored locally.
 - **Small popup details**: the picture of your chosen toolbar icon, the tab you last opened, whether you've seen the welcome and tips, which milestones you've already celebrated, and (for two weeks after an update) the new version number, to show "New in" in the popup. Stored locally.

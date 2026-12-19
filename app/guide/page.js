@@ -4,7 +4,7 @@ import { pageMeta } from "../site";
 
 export const metadata = pageMeta(
   "How to use Zippy",
-  "A quick guide to every Zippy feature: the on-video speed controls, shortcut keys, hold Z to zip, default speed, dark mode and your own icon, time saved, and answers to common questions.",
+  "A quick guide to every Zippy feature: the on-video speed controls, shortcut keys, hold Z to zip, your favourite speed, default speed, dark mode and your own icon, time saved, and answers to common questions.",
   "/guide",
 );
 
@@ -14,13 +14,14 @@ function Key({ children }) {
 }
 
 // A copy of the on-video controls, so readers know what to look for.
-function OverlayDemo({ speed = "1.75x", left = "4:35 left", zip = false }) {
+function OverlayDemo({ speed = "1.75x", left = "4:35 left", zip = false, favourite = false }) {
+  const style = zip ? " zip" : favourite ? " favourite" : "";
   return (
-    <div className={zip ? "overlay-demo zip" : "overlay-demo"} aria-hidden="true">
+    <div className={"overlay-demo" + style} aria-hidden="true">
       <span className="od-left">{left}</span>
       <span className="od-divider" />
       <span className="od-btn">−</span>
-      <span className="od-speed">{speed}</span>
+      <span className="od-speed">{favourite ? "★ " + speed : speed}</span>
       <span className="od-btn">+</span>
     </div>
   );
@@ -31,6 +32,7 @@ const CONTENTS = [
   ["controls", "Controls on the video"],
   ["keys", "Shortcut keys"],
   ["zip", "Hold Z to zip"],
+  ["favourite", "Favourite speed"],
   ["default", "Default speed"],
   ["move", "Move the controls"],
   ["look", "Make it yours"],
@@ -136,7 +138,7 @@ const FAQ = [
     q: "Do my settings follow me to other computers?",
     a: (
       <>
-        Your speed, step size, keys, look and turned-off sites do, if you&apos;re signed in to Firefox or Chrome with sync
+        Your speeds, step size, keys, look and turned-off sites do, if you&apos;re signed in to Firefox or Chrome with sync
         turned on. Your time-saved stats stay on each computer.
       </>
     ),
@@ -245,7 +247,8 @@ export default function GuidePage() {
             </p>
             <ul className="dots">
               <li>
-                <b>− and +</b> change the speed by one step (0.25x unless you change it).
+                <b>− and +</b> change the speed by one step: 0.25x, unless you{" "}
+                <a href="#default">pick another</a>.
               </li>
               <li>
                 <b>The speed</b> in the middle is the speed you&apos;re watching at.
@@ -288,6 +291,10 @@ export default function GuidePage() {
             <span>Back to 1x</span>
           </div>
           <div className="key-item">
+            <Key>g</Key>
+            <span>Favourite speed</span>
+          </div>
+          <div className="key-item">
             <Key>z</Key>
             <span>Hold to zip</span>
           </div>
@@ -327,6 +334,33 @@ export default function GuidePage() {
         </div>
       </section>
 
+      {/* ---------- Favourite speed ---------- */}
+      <section id="favourite" className="guide-section card guide-card">
+        <div className="split">
+          <div>
+            <h2>Favourite speed</h2>
+            <p>
+              Got a speed you keep going back to? Press <Key>g</Key> to jump straight to it, and press
+              it again to go back to the speed you were at. The speed turns yellow with a ★ while
+              you&apos;re on your favourite.
+            </p>
+            <ul className="dots">
+              <li>
+                Pick your favourite in the <b>Keys</b> tab: use − and + to change it by 0.05, or click
+                the number and type any speed from 0.25x to 16x. It starts at 2.50x.
+              </li>
+              <li>
+                Changed the speed while on your favourite? The next <Key>g</Key> jumps to your favourite
+                again.
+              </li>
+            </ul>
+          </div>
+          <div className="demo-stage">
+            <OverlayDemo favourite speed="2.50x" left="3:40 left" />
+          </div>
+        </div>
+      </section>
+
       {/* ---------- Default speed ---------- */}
       <section id="default" className="guide-section card guide-card">
         <h2>Default speed and step size</h2>
@@ -339,8 +373,9 @@ export default function GuidePage() {
             plays at 1.5x from the start. The faster you set it, the faster Zippy runs.
           </li>
           <li>
-            <b>Step size</b> is how much each − / + or <Key>[</Key> <Key>]</Key> changes the speed: 0.05,
-            0.1, 0.25 or 0.5.
+            <b>Each press changes speed by</b> sets the step size: how much each − / + or{" "}
+            <Key>[</Key> <Key>]</Key> changes the speed. Slide it anywhere from 0.05x, for fine
+            changes, to 1x, for big jumps.
           </li>
           <li>
             <b>This video</b>, at the top, shows the video playing in your tab: its speed, how long is
@@ -366,7 +401,8 @@ export default function GuidePage() {
       <section id="look" className="guide-section card guide-card">
         <h2>Make it yours</h2>
         <p>
-          Open Zippy and tap the <b>Zippy logo</b> at the top left.
+          Open Zippy and go to the <b>Style</b> tab. Tapping the <b>Zippy logo</b> at the top left
+          opens it too.
         </p>
         <ul className="dots">
           <li>

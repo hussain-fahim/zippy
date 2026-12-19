@@ -66,14 +66,16 @@ a {
 
 /* ---------- Header + footer ---------- */
 
+/* The same layout on every page (the home page's): as wide as the home page,
+   with the same spacing. Each page keeps its own colours. */
 .site-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  max-width: 960px;
+  max-width: 1248px;
   margin: 0 auto;
-  padding: 20px 20px 0;
+  padding: 26px 24px 0;
 }
 
 .brand {
@@ -517,7 +519,7 @@ body:has(.page-pink) .nav-cta {
 
 .key-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 12px;
   margin: 6px 0 18px;
 }
@@ -600,6 +602,14 @@ body:has(.page-pink) .nav-cta {
     rgba(20, 18, 24, 0.78);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25), 0 0 0 2px rgba(246, 193, 67, 0.6);
   animation: streaks 0.5s linear infinite;
+}
+
+.overlay-demo.favourite {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25), 0 0 0 2px rgba(246, 193, 67, 0.6);
+}
+
+.overlay-demo.favourite .od-speed {
+  color: var(--yellow);
 }
 
 .overlay-demo.zip .od-speed {
@@ -1308,11 +1318,13 @@ body:has(.home) {
 
 /* The header and hero stretch their blue to the edges of the window. */
 body:has(.home) .site-header {
-  max-width: 1248px;
-  padding: 26px 24px 0;
   background: var(--blue);
   box-shadow: 0 0 0 100vmax var(--blue);
-  clip-path: inset(0 -100vmax);
+  /* 12px extra at the bottom, so the "Add to …" button's shadow isn't cut off
+     (the blue hero below is the same colour, so the extra blue doesn't show) */
+  clip-path: inset(0 -100vmax -12px);
+  position: relative;
+  z-index: 2; /* above the hero, so the button's shadow shows over it */
 }
 
 body:has(.home) .site-footer {
@@ -2047,8 +2059,7 @@ body:has(.home) .site-footer {
 }
 
 @media (max-width: 700px) {
-  .site-header,
-  body:has(.home) .site-header {
+  .site-header {
     display: grid;
     grid-template-columns: 1fr auto;
     grid-template-areas:
@@ -2058,6 +2069,7 @@ body:has(.home) .site-footer {
     gap: 14px 12px;
     padding: 18px 20px 0;
   }
+
 
   .site-header .brand {
     grid-area: brand;
@@ -2187,6 +2199,11 @@ body:has(.home) .site-footer {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  /* an odd last key (5 keys in 2 columns) takes the whole row */
+  .key-grid .key-item:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+
   .guide-card {
     padding: 22px 20px;
     font-size: 16px;
@@ -2240,5 +2257,121 @@ body:has(.home) .site-footer {
 
   .overlay-demo.zip {
     animation: none;
+  }
+}
+
+/* ---------- "Add to …" for your browser (stores.js) ----------
+   Every version is in the page; only the one for this browser shows.
+   <html data-browser> is set by a small script before the page is drawn. */
+.for {
+  display: none;
+}
+
+html[data-browser="firefox"] .for-firefox,
+html[data-browser="chrome"] .for-chrome,
+html[data-browser="safari"] .for-safari,
+html[data-browser="phone"] .for-phone,
+html[data-browser="other"] .for-other,
+html:not([data-browser]) .for-other {
+  display: contents;
+}
+
+/* "Also for: Chrome · Safari (coming soon)" under the big button */
+.also {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin: 16px 0 0;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.also > span:first-child {
+  opacity: 0.85;
+}
+
+.also a,
+.also-soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+}
+
+.also a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.also-soon {
+  opacity: 0.75;
+}
+
+.also .browser-dot {
+  width: 15px;
+  height: 15px;
+}
+
+.also .browser-dot.chrome::after {
+  inset: 4px;
+  box-shadow: 0 0 0 1.5px #fff;
+}
+
+.home-final .also {
+  margin: 14px 0 0;
+}
+
+/* Phones and tablets: "Zippy is for computers" with a Copy link button */
+.desk-note {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  max-width: 440px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.desk-note b {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.copy-link {
+  margin-top: 8px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.desk-note.light {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* The header has no "Add to …" on phones: the links bar sits on its own */
+html[data-browser="phone"] .site-header {
+  grid-template-areas:
+    "brand brand"
+    "links links";
+}
+
+@media (max-width: 700px) {
+  /* one big button: full width; one "coming soon": its natural width */
+  .for .hero-buttons {
+    display: flex;
+  }
+
+  .for .hero-buttons .btn:not(.soon) {
+    flex: 1;
   }
 }

@@ -25,8 +25,8 @@ export default function CustomizePage() {
             Make Zippy <span className="mark">yours.</span>
           </h1>
           <p className="lead">
-            Every option below is in the Zippy popup: tap the <b>Zippy logo</b> at the top left. Click
-            around here to see what each one looks like.
+            Every option below is in the <b>Style</b> tab of the Zippy popup (or tap the{" "}
+            <b>Zippy logo</b> at the top left). Click around here to see what each one looks like.
           </p>
         </div>
         <img className="guide-zippy" src="/zippy-wave.svg" alt="Zippy waving" />

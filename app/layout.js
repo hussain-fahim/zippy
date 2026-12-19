@@ -2,7 +2,7 @@ import Link from "next/link";
 import localFont from "next/font/local";
 import "./globals.css";
 import { SITE_URL } from "./site";
-import { STORE_LINKS } from "./store-links";
+import { BROWSER_SCRIPT, HeaderStoreButton } from "./stores";
 
 // Nunito, the same font as the extension (bundled, SIL Open Font License: fonts/OFL.txt).
 const nunito = localFont({
@@ -36,7 +36,12 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={nunito.variable} data-scroll-behavior="smooth">
+    // suppressHydrationWarning: BROWSER_SCRIPT adds data-browser to <html> before React starts.
+    <html lang="en" className={nunito.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        {/* Which browser this is, so the right "Add to …" buttons show straight away (stores.js) */}
+        <script dangerouslySetInnerHTML={{ __html: BROWSER_SCRIPT }} />
+      </head>
       <body>
         <header className="site-header">
           <Link href="/" className="brand">
@@ -55,12 +60,7 @@ export default function RootLayout({ children }) {
                 What&apos;s new
               </Link>
             </div>
-            {STORE_LINKS.firefox && (
-              <a href={STORE_LINKS.firefox} className="nav-cta">
-                <span className="browser-dot firefox" aria-hidden="true" />
-                Add to Firefox
-              </a>
-            )}
+            <HeaderStoreButton />
           </nav>
         </header>
 
