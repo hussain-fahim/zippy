@@ -3,5 +3,5 @@
 export const STORE_LINKS = {
   // No language in the address, so each visitor gets the store in their own language.
   firefox: "https://addons.mozilla.org/firefox/addon/zippy/",
-  chrome: "", // e.g. "https://chromewebstore.google.com/detail/..."
+  chrome: "https://chromewebstore.google.com/detail/zippy-speed-controller-fo/glgagjddacbonjcoikkjfekbechfcnbo",
 };
