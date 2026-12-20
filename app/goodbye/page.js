@@ -45,7 +45,8 @@ export default function GoodbyePage() {
         </p>
         <p>
           The <Link href="/guide#faq">questions and answers</Link> cover the common problems, like the
-          shortcut keys not responding or the controls not showing on a site.
+          shortcut keys not responding or the controls not showing on a site. Or{" "}
+          <Link href="/feedback">tell us what went wrong</Link>.
         </p>
       </div>
     </main>

@@ -12,6 +12,32 @@ export const metadata = pageMeta(
 // extension's STORE_LISTING.md.
 const VERSIONS = [
   {
+    version: "1.7.0",
+    date: "December 2026",
+    intro: "Skip back and forward with the arrow keys, as far as you like.",
+    highlights: [
+      {
+        title: "Skip back and forward",
+        text: (
+          <>
+            Press ← or → to jump back or forward 10 seconds. Pick how far in the Keys tab: − and + change
+            it by 5 seconds, or type any amount. A badge on the video shows how far you skipped, and quick
+            presses add up. <Link href="/guide#skip">How it works</Link>.
+          </>
+        ),
+        image: "/whats-new/skip.jpg",
+        alt: "The Keys tab with the new Skip back / forward row, and a video showing a 10s skip badge",
+      },
+    ],
+    more: [
+      "Three zip speeds to choose from: 4x, 6x or 9x (Keys tab). If you had 5x it's now 6x, and 10x is now 9x",
+      "Arrow keys can now be picked for any shortcut",
+      "\"Restore defaults\" is now a link under the keys, and \"Reset position\" moved to the Style tab (Appearance → Controls position → Move back)",
+      "Something not working, or got an idea? The Sites tab now has a link to tell us",
+    ],
+    fixes: ["Keys in the Keys tab only sink when your mouse is on them, not anywhere along their row"],
+  },
+  {
     version: "1.6.0",
     date: "December 2026",
     intro: "Your favourite speed on one key, a new Style tab, and finer control over every press.",
@@ -162,7 +188,7 @@ const anchor = (version) => "v" + version.replaceAll(".", "-");
 
 export default function WhatsNewPage() {
   return (
-    <main className="page page-pink">
+    <main className="page page-green">
       <section className="guide-hero">
         <div>
           <h1>

@@ -4,13 +4,14 @@ import { pageMeta } from "../site";
 
 export const metadata = pageMeta(
   "How to use Zippy",
-  "A quick guide to every Zippy feature: the on-video speed controls, shortcut keys, hold Z to zip, your favourite speed, default speed, dark mode and your own icon, time saved, and answers to common questions.",
+  "A quick guide to every Zippy feature: the on-video speed controls, shortcut keys, hold Z to zip, your favourite speed, skipping back and forward, default speed, dark mode and your own icon, time saved, and answers to common questions.",
   "/guide",
 );
 
 // A keyboard key, drawn like the chunky keys in the extension's popup.
 function Key({ children }) {
-  return <kbd className="key">{children}</kbd>;
+  const arrow = children === "←" || children === "→";
+  return <kbd className={arrow ? "key arrow" : "key"}>{children}</kbd>;
 }
 
 // A copy of the on-video controls, so readers know what to look for.
@@ -33,6 +34,7 @@ const CONTENTS = [
   ["keys", "Shortcut keys"],
   ["zip", "Hold Z to zip"],
   ["favourite", "Favourite speed"],
+  ["skip", "Skip back and forward"],
   ["default", "Default speed"],
   ["move", "Move the controls"],
   ["look", "Make it yours"],
@@ -111,7 +113,8 @@ const FAQ = [
       <>
         Click on the video first, so the page (and not the address bar) is listening to your keyboard.
         Zippy also ignores your keys while you&apos;re typing in a search box or comment, so you can
-        type <Key>[</Key> and <Key>z</Key> normally. If another extension or the site already uses the
+        type <Key>[</Key> and <Key>z</Key> normally. The arrow keys only skip once a video has started, or
+        when your mouse is over one. If another extension or the site already uses the
         same key, pick a different one in the <b>Keys</b> tab.
       </>
     ),
@@ -295,6 +298,13 @@ export default function GuidePage() {
             <span>Favourite speed</span>
           </div>
           <div className="key-item">
+            <span className="key-pair">
+              <Key>←</Key>
+              <Key>→</Key>
+            </span>
+            <span>Skip back / forward</span>
+          </div>
+          <div className="key-item">
             <Key>z</Key>
             <span>Hold to zip</span>
           </div>
@@ -316,11 +326,11 @@ export default function GuidePage() {
             <h2>Hold Z to zip</h2>
             <p>
               Got to a slow bit, a long intro or a part you don&apos;t need? Hold <Key>z</Key> and the
-              video zips along at <b>5x</b>. Let go and you&apos;re straight back at your own speed.
+              video zips along at <b>6x</b>. Let go and you&apos;re straight back at your own speed.
             </p>
             <ul className="dots">
               <li>
-                Want it faster? Pick <b>10x</b> under <b>Zip speed</b> in the Keys tab.
+                Want it gentler or faster? Pick <b>4x</b>, <b>6x</b> or <b>9x</b> under <b>Zip speed</b> in the Keys tab.
               </li>
               <li>Zipping only works while the video is playing. Pausing ends it.</li>
               <li>
@@ -329,7 +339,7 @@ export default function GuidePage() {
             </ul>
           </div>
           <div className="demo-stage">
-            <OverlayDemo zip speed="5.00x" left="0:52 left" />
+            <OverlayDemo zip speed="6.00x" left="0:43 left" />
           </div>
         </div>
       </section>
@@ -357,6 +367,43 @@ export default function GuidePage() {
           </div>
           <div className="demo-stage">
             <OverlayDemo favourite speed="2.50x" left="3:40 left" />
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Skip back and forward ---------- */}
+      <section id="skip" className="guide-section card guide-card">
+        <div className="split">
+          <div>
+            <h2>Skip back and forward</h2>
+            <p>
+              Missed something? Press <Key>←</Key> to jump back 10 seconds. Press <Key>→</Key> to jump
+              ahead. A badge on that side of the video shows how far you went, and quick presses add up:
+              10s, 20s, 30s.
+            </p>
+            <ul className="dots">
+              <li>
+                Pick how far in the <b>Keys</b> tab: use − and + to change it by 5 seconds, or click the
+                number and type any amount.
+              </li>
+              <li>
+                On YouTube, Zippy&apos;s amount replaces YouTube&apos;s own 5-second skip, so the arrows work
+                the same on every site.
+              </li>
+              <li>
+                Until a video has started, the arrows still scroll the page. They also work as usual in
+                search boxes, menus and sliders.
+              </li>
+            </ul>
+          </div>
+          <div className="demo-stage skip-stage">
+            <div className="skip-demo" aria-hidden="true">
+              <svg viewBox="0 0 24 14">
+                <path d="M1 1l10 6-10 6z" />
+                <path d="M12 1l10 6-10 6z" />
+              </svg>
+              10s
+            </div>
           </div>
         </div>
       </section>
@@ -393,7 +440,8 @@ export default function GuidePage() {
           another.
         </p>
         <p className="note">
-          <b>Put them back:</b> open Zippy, go to the <b>Keys</b> tab and click <b>Reset position</b>.
+          <b>Put them back:</b> open Zippy, go to the <b>Style</b> tab and click <b>Move back</b>, next to
+          Controls position.
         </p>
       </section>
 
@@ -532,7 +580,11 @@ export default function GuidePage() {
         </div>
       </section>
 
-      <p className="guide-end">Happy zipping! 🕶️</p>
+      <p className="guide-end">
+        Still stuck, or got an idea? <Link href="/feedback">Tell us</Link>.
+        <br />
+        Happy zipping! 🕶️
+      </p>
     </main>
   );
 }

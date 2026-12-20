@@ -1,5 +1,6 @@
 import Link from "next/link";
 import HeroShot from "./HeroShot";
+import HomeKeys from "./HomeKeys";
 import { HeroStoreButtons, FinalStoreButtons } from "./stores";
 
 const STEPS = [
@@ -29,12 +30,14 @@ const PROMISES = [
 export default function Home() {
   return (
     <main className="home">
+      {/* the keys on this page press down like real ones */}
+      <HomeKeys />
       {/* ---------- Hero ---------- */}
       <section className="home-hero">
         <div className="home-wrap hero-grid">
           <div className="hero-copy">
-            <Link className="hero-badge" href="/whats-new#v1-6-0">
-              <b>NEW</b> Version 1.6: a favourite speed key →
+            <Link className="hero-badge" href="/whats-new#v1-7-0">
+              <b>NEW</b> Version 1.7: skip with the arrow keys →
             </Link>
             <h1>
               Watch videos at <span className="yellow">your</span> speed.
@@ -146,11 +149,14 @@ export default function Home() {
             <h2>Never reach for the mouse.</h2>
             <p>
               Change speed with one key, or hold <kbd className="key">z</kbd> to rush through a slow intro at
-              5x or 10x. Let go and you&apos;re back at your own speed.
+              4x, 6x or 9x. Let go and you&apos;re back at your own speed.
             </p>
             <ul className="home-points">
               <li>
                 Press <kbd className="key">g</kbd> for your favourite speed
+              </li>
+              <li>
+                Skip back or forward with <kbd className="key arrow">←</kbd> <kbd className="key arrow">→</kbd>
               </li>
               <li>Change any key in the popup</li>
               <li>Works in fullscreen</li>

@@ -1,4 +1,5 @@
-// Receives the goodbye form: why someone removed Zippy (from /goodbye).
+// Receives the site's two forms: the feedback form (/feedback: problems, ideas,
+// anything else) and the goodbye form (/goodbye: why someone removed Zippy).
 //
 // Where they go: set FEEDBACK_WEBHOOK_URL in the hosting settings (Vercel →
 // Project → Settings → Environment Variables) to a Discord or Slack "incoming
@@ -13,6 +14,14 @@ const REASONS = {
   "one-off": "I only needed it for a while",
   other: "Something else",
 };
+
+const TOPICS = {
+  problem: "🐞 Something's not working",
+  idea: "💡 An idea or wish",
+  other: "💬 Feedback",
+};
+
+const BROWSERS = { firefox: "Firefox", chrome: "Chrome", edge: "Edge", other: "Other" };
 
 const clip = (value, max) => (typeof value === "string" ? value.trim().slice(0, max) : "");
 
@@ -40,6 +49,20 @@ export async function POST(request) {
       reasons.length ? "Why: " + reasons.join("; ") : "",
       site ? "Site: " + site : "",
       message ? "Message: " + message : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+  } else if (body.kind === "feedback") {
+    const topic = TOPICS[body.topic] ? body.topic : "other";
+    const message = clip(body.message, 3000);
+    if (!message) return Response.json({ ok: false }, { status: 400 });
+    const site = topic === "problem" ? clip(body.site, 200) : "";
+    const browser = topic === "problem" ? BROWSERS[body.browser] || "" : "";
+    text = [
+      TOPICS[topic],
+      site ? "Site: " + site : "",
+      browser ? "Browser: " + browser : "",
+      "Message: " + message,
     ]
       .filter(Boolean)
       .join("\n");

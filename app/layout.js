@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { SITE_URL } from "./site";
 import { BROWSER_SCRIPT, HeaderStoreButton } from "./stores";
+import PageTransitions from "./PageTransitions";
 
 // Nunito, the same font as the extension (bundled, SIL Open Font License: fonts/OFL.txt).
 const nunito = localFont({
@@ -59,6 +60,9 @@ export default function RootLayout({ children }) {
               <Link href="/whats-new" className="nav-link">
                 What&apos;s new
               </Link>
+              <Link href="/feedback" className="nav-link">
+                Feedback
+              </Link>
             </div>
             <HeaderStoreButton />
           </nav>
@@ -71,9 +75,11 @@ export default function RootLayout({ children }) {
           <p>
             <Link href="/">Home</Link> · <Link href="/guide">How to use</Link> · <Link href="/customize">Customize</Link> ·{" "}
             <Link href="/whats-new">What&apos;s new</Link> ·{" "}
-            <Link href="/privacy">Privacy policy</Link>
+            <Link href="/feedback">Feedback</Link> · <Link href="/privacy">Privacy policy</Link>
           </p>
         </footer>
+
+        <PageTransitions />
       </body>
     </html>
   );

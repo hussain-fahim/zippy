@@ -9,6 +9,7 @@
   --yellow: #f6c143;
   --red: #e8323c;
   --pink: #ff9fc4;
+  --green: #74d39b; /* the What's new page */
   --white: #ffffff;
   --chip: #efece6;
   --radius: 18px;
@@ -60,6 +61,10 @@ body:has(.page-pink) {
   background: var(--pink);
 }
 
+body:has(.page-green) {
+  background: var(--green);
+}
+
 a {
   color: inherit;
 }
@@ -90,7 +95,8 @@ a {
 
 body:has(.page-sky) .brand,
 body:has(.page-yellow) .brand,
-body:has(.page-pink) .brand {
+body:has(.page-pink) .brand,
+body:has(.page-green) .brand {
   color: var(--ink);
 }
 
@@ -104,7 +110,8 @@ body:has(.page-pink) .brand {
 
 body:has(.page-sky) .site-footer,
 body:has(.page-yellow) .site-footer,
-body:has(.page-pink) .site-footer {
+body:has(.page-pink) .site-footer,
+body:has(.page-green) .site-footer {
   color: var(--ink);
 }
 
@@ -294,6 +301,7 @@ body:has(.page-pink) .site-footer {
   font-size: 16px;
   font-weight: 800;
   text-decoration: none;
+  white-space: nowrap;
   opacity: 0.92;
 }
 
@@ -305,7 +313,8 @@ body:has(.page-pink) .site-footer {
 
 body:has(.page-sky) .nav-link,
 body:has(.page-yellow) .nav-link,
-body:has(.page-pink) .nav-link {
+body:has(.page-pink) .nav-link,
+body:has(.page-green) .nav-link {
   color: var(--ink);
 }
 
@@ -331,7 +340,8 @@ body:has(.page-pink) .nav-link {
 
 body:has(.page-sky) .nav-cta,
 body:has(.page-yellow) .nav-cta,
-body:has(.page-pink) .nav-cta {
+body:has(.page-pink) .nav-cta,
+body:has(.page-green) .nav-cta {
   background: var(--ink);
   color: var(--white);
 }
@@ -375,7 +385,8 @@ body:has(.page-pink) .nav-cta {
 }
 
 .page-yellow a:not(.chip-link):not(.pill),
-.page-pink a:not(.chip-link):not(.pill) {
+.page-pink a:not(.chip-link):not(.pill),
+.page-green a:not(.chip-link):not(.pill) {
   font-weight: 800;
 }
 
@@ -395,7 +406,8 @@ body:has(.page-pink) .nav-cta {
 }
 
 .page-yellow .lead,
-.page-pink .lead {
+.page-pink .lead,
+.page-green .lead {
   max-width: 520px;
   margin: 14px 0 0;
   color: #3d3946;
@@ -510,7 +522,7 @@ body:has(.page-pink) .nav-cta {
   border: 2px solid var(--ink);
   border-radius: 0.4em;
   background: var(--white);
-  box-shadow: 0 3px 0 var(--ink);
+  box-shadow: 0 var(--depth, 3px) 0 var(--ink);
   color: var(--ink);
   font: 700 0.85em ui-monospace, Menlo, Consolas, monospace;
   vertical-align: 0.1em;
@@ -519,7 +531,7 @@ body:has(.page-pink) .nav-cta {
 
 .key-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 12px;
   margin: 6px 0 18px;
 }
@@ -610,6 +622,44 @@ body:has(.page-pink) .nav-cta {
 
 .overlay-demo.favourite .od-speed {
   color: var(--yellow);
+}
+
+/* the skip badge on the video (guide: Skip back and forward) */
+.skip-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: rgba(20, 18, 24, 0.78);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.skip-demo svg {
+  width: 38px;
+  fill: currentColor;
+}
+
+.demo-stage.skip-stage {
+  align-items: center;
+  padding-right: 14%;
+}
+
+/* ← → are tiny in the monospace key font */
+kbd.key.arrow {
+  font-family: system-ui, sans-serif;
+  font-weight: 800;
+}
+
+/* two keys side by side (← →) */
+.key-pair {
+  display: flex;
+  gap: 6px;
 }
 
 .overlay-demo.zip .od-speed {
@@ -759,7 +809,8 @@ body:has(.page-pink) .nav-cta {
 
 /* ---------- Customize (/customize) ---------- */
 
-.page-pink {
+.page-pink,
+.page-green {
   max-width: 900px;
 }
 
@@ -1218,6 +1269,40 @@ body:has(.page-pink) .nav-cta {
   resize: vertical;
 }
 
+/* ---------- Feedback (/feedback) ---------- */
+
+.feedback-details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.reason-list.small .reason {
+  padding: 7px 13px;
+  font-size: 14px;
+}
+
+.form-sent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.text-button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
 /* ---------- What's new (/whats-new) ---------- */
 
 .release {
@@ -1597,8 +1682,164 @@ body:has(.home) .site-footer {
   right: 0;
   top: 150px;
   width: 220px;
+  overflow: hidden;
   border-radius: 20px;
   box-shadow: 0 30px 70px rgba(10, 20, 80, 0.45);
+}
+
+.shot-popup img {
+  display: block;
+  width: 100%;
+}
+
+/* The live "This video" card: the popup's own styles (popup.css, .now-card),
+   at the real popup's size (320px wide), then scaled down to fit the picture. */
+.shot-popup-live {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 320px;
+  transform-origin: top left;
+  --label: #6b665d;
+  --chip: #efece6;
+}
+
+.shot-popup-live .now-card {
+  position: absolute;
+  left: 18px;
+  top: 130px;
+  width: 284px;
+  min-height: 142px;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 14px 12px;
+  border-radius: 18px;
+  background: var(--white);
+  color: var(--ink);
+  line-height: normal;
+}
+
+.shot-popup-live .now-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--label);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.shot-popup-live .now-head b {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.shot-popup-live .now-site {
+  flex: 1;
+}
+
+.shot-popup-live .live {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 0 3px rgba(232, 50, 60, 0.18);
+}
+
+.shot-popup-live .now-state {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e9f7ee;
+  color: #1f9d55;
+  font-size: 10.5px;
+  font-weight: 900;
+}
+
+.shot-popup-live .zipping .now-state {
+  background: #fff3cf;
+  color: #a06a00;
+}
+
+.shot-popup-live .now-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 8px;
+}
+
+.shot-popup-live .now-speed {
+  font-size: 34px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.shot-popup-live .now-speed small {
+  font-size: 0.8em;
+}
+
+/* zipping: the speed leans forward in yellow, like on the video */
+.shot-popup-live .zipping .now-speed {
+  display: inline-block;
+  color: #e0a100;
+  transform: skewX(-8deg);
+}
+
+.shot-popup-live .now-progress {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--label);
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.shot-popup-live .now-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--chip);
+  overflow: hidden;
+}
+
+/* the Cherry candy icon's colours, as in the picture */
+.shot-popup-live .now-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #ee3346, #f2609b 55%, #7d9ff1);
+}
+
+.shot-popup-live .now-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding-top: 8px;
+  border-top: 1.5px dashed #eadfc4;
+}
+
+.shot-popup-live .now-stats div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.shot-popup-live .now-stats div + div {
+  border-left: 1.5px dashed #eadfc4;
+}
+
+.shot-popup-live .now-stats b {
+  font-size: 15px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.shot-popup-live .now-stats span {
+  color: var(--label);
+  font-size: 10.5px;
+  font-weight: 700;
 }
 
 .shot-hint {
@@ -1858,10 +2099,10 @@ body:has(.home) .site-footer {
 }
 
 .key.big {
+  --depth: 5px;
   min-width: 54px;
   height: 54px;
   border-radius: 12px;
-  box-shadow: 0 5px 0 var(--ink);
   font-size: 24px;
 }
 
@@ -2104,12 +2345,36 @@ body:has(.home) .site-footer {
 
   body:has(.page-sky) .nav-links,
   body:has(.page-yellow) .nav-links,
-  body:has(.page-pink) .nav-links {
+  body:has(.page-pink) .nav-links,
+  body:has(.page-green) .nav-links {
     background: rgba(255, 255, 255, 0.55);
   }
 
   .nav-link {
     font-size: 15px;
+  }
+
+  /* four links on a small phone: a little smaller, so they fit on one line */
+  @media (max-width: 400px) {
+    .nav-links {
+      gap: 4px;
+      padding: 9px 8px;
+    }
+
+    .nav-link {
+      font-size: 13.5px;
+    }
+  }
+
+  /* the very narrowest phones: two rows */
+  @media (max-width: 350px) {
+    .nav-links {
+      flex-wrap: wrap;
+      justify-content: center;
+      column-gap: 18px;
+      row-gap: 4px;
+      border-radius: 20px;
+    }
   }
 
   .home-wrap {
@@ -2373,5 +2638,100 @@ html[data-browser="phone"] .site-header {
 
   .for .hero-buttons .btn:not(.soon) {
     flex: 1;
+  }
+}
+
+/* ---------- Page transitions (PageTransitions.js) ---------- */
+
+/* The wave of the next page's colour that rises over the page */
+.page-sweep {
+  position: fixed;
+  top: 0;
+  left: -10vw; /* wider than the window, so its curve stays gentle at the sides */
+  width: 120vw;
+  z-index: 50;
+  visibility: hidden;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* the header stays above the wave */
+html[data-sweeping] .site-header {
+  position: relative;
+  z-index: 60;
+}
+
+/* leaving the home page: blue behind it (not its cream), so the old page
+   fades into blue, like the other pages fade into their own colour */
+html[data-sweeping] body:has(.home) {
+  background: var(--blue);
+}
+
+/* As the wave reaches the header, it takes the next page's colours:
+   "blue" for the home page, "light" for the others. */
+html[data-sweep] body:has(.home) .site-header {
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-sweep="blue"] .brand,
+html[data-sweep="blue"] .nav-link {
+  color: var(--white);
+}
+
+html[data-sweep="blue"] .nav-cta {
+  background: var(--white);
+  color: var(--ink);
+}
+
+html[data-sweep="light"] .brand,
+html[data-sweep="light"] .nav-link {
+  color: var(--ink);
+}
+
+html[data-sweep="light"] .nav-cta {
+  background: var(--ink);
+  color: var(--white);
+}
+
+@media (max-width: 700px) {
+  html[data-sweep="blue"] .nav-links {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  html[data-sweep="light"] .nav-links {
+    background: rgba(255, 255, 255, 0.55);
+  }
+}
+
+/* ---------- Home page keys (HomeKeys.js): they press like real keys ---------- */
+
+/* A little on hover, all the way down when pressed (a click, a tap, or the same
+   key on the keyboard), like the keys in the popup. Not the hero animation's key. */
+.home kbd.key:not(.shot-hint > .key) {
+  transition: transform 0.12s cubic-bezier(0.3, 0.7, 0.4, 1), box-shadow 0.12s ease, background-color 0.15s ease;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+@media (hover: hover) {
+  .home kbd.key:not(.shot-hint > .key):hover {
+    transform: translateY(2px);
+    box-shadow: 0 calc(var(--depth, 3px) - 2px) 0 var(--ink);
+  }
+}
+
+.home kbd.key:not(.shot-hint > .key).down,
+.home kbd.key:not(.shot-hint > .key):active {
+  transform: translateY(var(--depth, 3px));
+  box-shadow: 0 0 0 var(--ink);
+  transition-duration: 0.04s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home kbd.key:not(.shot-hint > .key) {
+    transition: none;
   }
 }
