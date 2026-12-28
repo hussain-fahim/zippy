@@ -4,6 +4,8 @@ import "./globals.css";
 import { SITE_URL } from "./site";
 import { BROWSER_SCRIPT, HeaderStoreButton } from "./stores";
 import PageTransitions from "./PageTransitions";
+import HeaderScroll from "./HeaderScroll";
+import HeaderMenu from "./HeaderMenu";
 
 // Nunito, the same font as the extension (bundled, SIL Open Font License: fonts/OFL.txt).
 const nunito = localFont({
@@ -65,6 +67,7 @@ export default function RootLayout({ children }) {
               </Link>
             </div>
             <HeaderStoreButton />
+            <HeaderMenu />
           </nav>
         </header>
 
@@ -80,6 +83,7 @@ export default function RootLayout({ children }) {
         </footer>
 
         <PageTransitions />
+        <HeaderScroll />
       </body>
     </html>
   );

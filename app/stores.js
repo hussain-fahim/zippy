@@ -1,5 +1,6 @@
 import { STORE_LINKS } from "./store-links";
 import CopyLink from "./CopyLink";
+import Icon from "./Icon";
 
 // "Get Zippy" buttons that match the visitor's browser.
 //
@@ -115,7 +116,9 @@ function ForPhones({ light }) {
   const names = available().map((b) => NAME[b]).join(" or ");
   return (
     <div className={light ? "desk-note light" : "desk-note"}>
-      <b>💻 Zippy is for computers</b>
+      <b>
+        <Icon name="laptop" /> Zippy is for computers
+      </b>
       <span>Open this page on your computer to add it to {names}.</span>
       <CopyLink />
     </div>

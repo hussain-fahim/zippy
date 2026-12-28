@@ -2,6 +2,7 @@
 
 // The "Why did you remove Zippy?" form. Sends to /api/feedback.
 import { useState } from "react";
+import Icon from "../Icon";
 
 const REASONS = [
   ["not-working", "It didn't work on a site I use"],
@@ -44,7 +45,7 @@ export default function GoodbyeForm() {
   }
 
   if (state === "sent") {
-    return <p className="form-thanks">Thank you! That really helps. 💛</p>;
+    return <p className="form-thanks">Thank you! That really helps. <Icon name="heart" /></p>;
   }
 
   return (

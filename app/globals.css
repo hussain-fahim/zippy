@@ -81,6 +81,107 @@ a {
   max-width: 1248px;
   margin: 0 auto;
   padding: 26px 24px 0;
+  /* It stays at the top of the window while the page scrolls under it
+     (HeaderScroll.js slides it away on the way down, back on the way up).
+     It's filled with the page's colour, out to the window's edges, and 14px
+     below it, so the button's shadow isn't cut off and nothing shows behind. */
+  --bar: var(--blue);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  /* the colour, painted out to the window's sides and 14px below, without
+     making the page any wider or clipping what's inside (the phone menu) */
+  border-image: conic-gradient(var(--bar) 0 0) fill 0 / / 0 100vmax 14px;
+}
+
+body:has(.page-sky) .site-header {
+  --bar: var(--sky);
+}
+
+body:has(.page-yellow) .site-header {
+  --bar: var(--yellow);
+}
+
+body:has(.page-pink) .site-header {
+  --bar: var(--pink);
+}
+
+body:has(.page-green) .site-header {
+  --bar: var(--green);
+}
+
+/* Once the page is scrolled, the header becomes a floating white pill: the
+   page shows around it (no flat bar slicing through the cards), and a
+   shadow and faint outline keep it apart from the white cards under it.
+   The pill is drawn behind the header's content, so nothing moves down the
+   page; only the header narrows a little. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 16px 14px -10px 8px;
+  z-index: -1;
+  border-radius: 999px;
+  background: var(--white);
+  box-shadow:
+    0 0 0 1px rgba(31, 29, 26, 0.07),
+    0 4px 0 rgba(31, 29, 26, 0.07),
+    0 14px 34px rgba(31, 29, 26, 0.2);
+  opacity: 0;
+  transform: scale(0.97);
+  transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.3, 0.7, 0.3, 1);
+  pointer-events: none;
+}
+
+.site-header,
+.site-header .brand,
+.site-header .nav-link {
+  transition:
+    transform 0.35s cubic-bezier(0.3, 0.7, 0.3, 1),
+    max-width 0.3s ease,
+    color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.site-header .nav-cta {
+  transition:
+    transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+    color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+html[data-header-scrolled] .site-header {
+  max-width: 1080px;
+  border-image: none;
+}
+
+html[data-header-scrolled] .site-header::before {
+  opacity: 1;
+  transform: none;
+}
+
+html[data-header-scrolled] .site-header .brand,
+html[data-header-scrolled] .site-header .nav-link {
+  color: var(--ink);
+}
+
+html[data-header-scrolled] .site-header .nav-cta {
+  background: var(--ink);
+  color: var(--white);
+  box-shadow: none;
+}
+
+/* scrolling down: slide up out of sight (with the pill's shadow); tabbing to
+   one of its links brings it back (only for the keyboard: after a click or tap,
+   the link keeps focus, and it should still slide away) */
+html[data-header-hidden] .site-header:not(:has(:focus-visible)) {
+  transform: translateY(calc(-100% - 60px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .site-header::before {
+    transition: none;
+  }
 }
 
 .brand {
@@ -726,9 +827,9 @@ kbd.key.arrow {
   color: var(--muted);
 }
 
-.milestone-emoji {
-  font-size: 26px;
-  margin-bottom: 4px;
+.milestone-icon {
+  font-size: 32px;
+  margin-bottom: 6px;
 }
 
 .tips {
@@ -1401,17 +1502,6 @@ body:has(.home) {
   background: var(--cream);
 }
 
-/* The header and hero stretch their blue to the edges of the window. */
-body:has(.home) .site-header {
-  background: var(--blue);
-  box-shadow: 0 0 0 100vmax var(--blue);
-  /* 12px extra at the bottom, so the "Add to …" button's shadow isn't cut off
-     (the blue hero below is the same colour, so the extra blue doesn't show) */
-  clip-path: inset(0 -100vmax -12px);
-  position: relative;
-  z-index: 2; /* above the hero, so the button's shadow shows over it */
-}
-
 body:has(.home) .site-footer {
   color: var(--muted);
 }
@@ -1590,7 +1680,10 @@ body:has(.home) .site-footer {
   position: relative;
   width: 100%;
   max-width: 640px;
-  height: 560px;
+}
+
+.shot-fit {
+  position: relative;
 }
 
 .shot-stage {
@@ -1598,7 +1691,7 @@ body:has(.home) .site-footer {
   left: 0;
   top: 0;
   width: 640px;
-  height: 560px;
+  height: 535px;
   transform-origin: top left;
 }
 
@@ -1680,7 +1773,7 @@ body:has(.home) .site-footer {
   position: absolute;
   z-index: 2;
   right: 0;
-  top: 150px;
+  top: 146px;
   width: 220px;
   overflow: hidden;
   border-radius: 20px;
@@ -1707,9 +1800,9 @@ body:has(.home) .site-footer {
 .shot-popup-live .now-card {
   position: absolute;
   left: 18px;
-  top: 130px;
+  top: 126px;
   width: 284px;
-  min-height: 142px;
+  min-height: 147px;
   display: flex;
   flex-direction: column;
   padding: 10px 14px 12px;
@@ -1752,8 +1845,8 @@ body:has(.home) .site-footer {
   padding: 2px 8px;
   border-radius: 999px;
   background: #e9f7ee;
-  color: #1f9d55;
-  font-size: 10.5px;
+  color: #157a3f;
+  font-size: 12px;
   font-weight: 900;
 }
 
@@ -1793,9 +1886,26 @@ body:has(.home) .site-footer {
   flex-direction: column;
   gap: 4px;
   color: var(--label);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
+}
+
+.shot-popup-live .now-under {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 16px;
+}
+
+.shot-popup-live .now-under i {
+  margin: -1px -2px -4px 0;
+  padding: 2px 11px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--ink);
+  font-style: normal;
+  font-weight: 900;
 }
 
 .shot-popup-live .now-track {
@@ -1814,7 +1924,7 @@ body:has(.home) .site-footer {
 
 .shot-popup-live .now-stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: auto auto auto;
   padding-top: 8px;
   border-top: 1.5px dashed #eadfc4;
 }
@@ -1838,35 +1948,9 @@ body:has(.home) .site-footer {
 
 .shot-popup-live .now-stats span {
   color: var(--label);
-  font-size: 10.5px;
+  font-size: 12px;
+  white-space: nowrap;
   font-weight: 700;
-}
-
-.shot-hint {
-  position: absolute;
-  z-index: 3;
-  left: 160px;
-  bottom: 40px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border-radius: 14px;
-  background: var(--white);
-  box-shadow: 0 10px 30px rgba(10, 20, 80, 0.3);
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 800;
-}
-
-.shot-hint .key {
-  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
-}
-
-.shot-hint .key.down {
-  transform: translateY(3px);
-  box-shadow: 0 0 0 var(--ink);
-  background: var(--yellow);
 }
 
 .shot-zippy {
@@ -2169,8 +2253,9 @@ body:has(.home) .site-footer {
   background: rgba(255, 255, 255, 0.07);
 }
 
-.promise-card span {
-  font-size: 28px;
+.promise-card .zi {
+  font-size: 38px;
+  color: var(--white); /* a white outline on the dark card */
 }
 
 .promise-card b {
@@ -2292,8 +2377,8 @@ body:has(.home) .site-footer {
 }
 
 /* ---------- Phones: header and store buttons ----------
-   Header: logo and a smaller "Add to Firefox" on one line, the page links in a
-   rounded bar below. Store buttons: Firefox full width, the "coming soon"
+   Header: logo, a smaller "Add to Firefox" and a menu button on one line; the
+   page links are in the menu (HeaderMenu.js). Store buttons: Firefox full width, the "coming soon"
    ones side by side with "coming soon" in small text under the name. */
 .btn.soon small {
   font: inherit;
@@ -2302,15 +2387,12 @@ body:has(.home) .site-footer {
 @media (max-width: 700px) {
   .site-header {
     display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-areas:
-      "brand cta"
-      "links links";
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas: "brand cta menu";
     align-items: center;
-    gap: 14px 12px;
+    gap: 8px;
     padding: 18px 20px 0;
   }
-
 
   .site-header .brand {
     grid-area: brand;
@@ -2335,46 +2417,7 @@ body:has(.home) .site-footer {
   }
 
   .nav-links {
-    grid-area: links;
-    justify-content: space-around;
-    gap: 6px;
-    padding: 9px 12px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.14);
-  }
-
-  body:has(.page-sky) .nav-links,
-  body:has(.page-yellow) .nav-links,
-  body:has(.page-pink) .nav-links,
-  body:has(.page-green) .nav-links {
-    background: rgba(255, 255, 255, 0.55);
-  }
-
-  .nav-link {
-    font-size: 15px;
-  }
-
-  /* four links on a small phone: a little smaller, so they fit on one line */
-  @media (max-width: 400px) {
-    .nav-links {
-      gap: 4px;
-      padding: 9px 8px;
-    }
-
-    .nav-link {
-      font-size: 13.5px;
-    }
-  }
-
-  /* the very narrowest phones: two rows */
-  @media (max-width: 350px) {
-    .nav-links {
-      flex-wrap: wrap;
-      justify-content: center;
-      column-gap: 18px;
-      row-gap: 4px;
-      border-radius: 20px;
-    }
+    display: none;
   }
 
   .home-wrap {
@@ -2623,13 +2666,6 @@ html:not([data-browser]) .for-other {
   background: rgba(255, 255, 255, 0.18);
 }
 
-/* The header has no "Add to …" on phones: the links bar sits on its own */
-html[data-browser="phone"] .site-header {
-  grid-template-areas:
-    "brand brand"
-    "links links";
-}
-
 @media (max-width: 700px) {
   /* one big button: full width; one "coming soon": its natural width */
   .for .hero-buttons {
@@ -2657,7 +2693,6 @@ html[data-browser="phone"] .site-header {
 
 /* the header stays above the wave */
 html[data-sweeping] .site-header {
-  position: relative;
   z-index: 60;
 }
 
@@ -2669,9 +2704,8 @@ html[data-sweeping] body:has(.home) {
 
 /* As the wave reaches the header, it takes the next page's colours:
    "blue" for the home page, "light" for the others. */
-html[data-sweep] body:has(.home) .site-header {
-  background: transparent;
-  box-shadow: none;
+html[data-sweep] .site-header {
+  border-image: none;
 }
 
 html[data-sweep="blue"] .brand,
@@ -2695,20 +2729,198 @@ html[data-sweep="light"] .nav-cta {
 }
 
 @media (max-width: 700px) {
-  html[data-sweep="blue"] .nav-links {
-    background: rgba(255, 255, 255, 0.14);
+  html[data-sweep="blue"] .menu-button {
+    background: rgba(255, 255, 255, 0.18);
+    color: var(--white);
   }
 
-  html[data-sweep="light"] .nav-links {
+  html[data-sweep="light"] .menu-button {
     background: rgba(255, 255, 255, 0.55);
+    color: var(--ink);
+  }
+
+  /* the floating pill on phones */
+  html[data-header-scrolled] .site-header::before {
+    inset: 10px 10px -10px;
+  }
+
+  html[data-header-scrolled] .site-header .menu-button {
+    background: var(--chip);
+    color: var(--ink);
+  }
+}
+
+/* ---------- Phone menu (HeaderMenu.js) ---------- */
+
+.header-menu {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .header-menu {
+    display: contents;
+  }
+
+  .menu-button {
+    grid-area: menu;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 38px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    color: var(--white);
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .menu-button:active {
+    transform: scale(0.92);
+  }
+
+  body:has(.page-sky) .menu-button,
+  body:has(.page-yellow) .menu-button,
+  body:has(.page-pink) .menu-button,
+  body:has(.page-green) .menu-button {
+    background: rgba(255, 255, 255, 0.55);
+    color: var(--ink);
+  }
+
+  .menu-button[aria-expanded="true"] {
+    background: var(--white);
+    color: var(--ink);
+  }
+
+  html[data-header-scrolled] .site-header .menu-button[aria-expanded="true"] {
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  .menu-button svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+  }
+
+  /* the card of links, under the header */
+  .menu-card {
+    position: absolute;
+    top: calc(100% + 18px);
+    left: 12px;
+    right: 12px;
+    display: grid;
+    gap: 2px;
+    padding: 8px;
+    border-radius: 22px;
+    background: var(--white);
+    box-shadow:
+      0 0 0 1px rgba(31, 29, 26, 0.07),
+      0 4px 0 rgba(31, 29, 26, 0.07),
+      0 14px 34px rgba(31, 29, 26, 0.22);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+    transform-origin: top right;
+    transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.3, 0.7, 0.3, 1), visibility 0s 0.22s;
+  }
+
+  .menu-card.open {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.18s ease, transform 0.25s cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+
+  .menu-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 10px;
+    border-radius: 15px;
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .menu-link::after {
+    content: "→";
+    margin-left: auto;
+    color: var(--muted);
+  }
+
+  .menu-link:hover,
+  .menu-link[aria-current="page"] {
+    background: var(--chip);
+  }
+
+  /* each page's icon on that page's colour */
+  .menu-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+  }
+
+  .menu-icon.yellow {
+    background: var(--yellow);
+  }
+
+  .menu-icon.pink {
+    background: var(--pink);
+  }
+
+  .menu-icon.green {
+    background: var(--green);
+  }
+
+  .menu-icon.sky {
+    background: var(--sky);
+  }
+
+  .menu-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+/* the narrowest phones: a little tighter, so logo, button and menu fit */
+@media (max-width: 350px) {
+  .site-header {
+    gap: 6px;
+    padding: 18px 14px 0;
+  }
+
+  .nav-cta {
+    padding: 0 11px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-button,
+  .menu-card,
+  .menu-card.open {
+    transition: none;
   }
 }
 
 /* ---------- Home page keys (HomeKeys.js): they press like real keys ---------- */
 
 /* A little on hover, all the way down when pressed (a click, a tap, or the same
-   key on the keyboard), like the keys in the popup. Not the hero animation's key. */
-.home kbd.key:not(.shot-hint > .key) {
+   key on the keyboard), like the keys in the popup. */
+.home kbd.key {
   transition: transform 0.12s cubic-bezier(0.3, 0.7, 0.4, 1), box-shadow 0.12s ease, background-color 0.15s ease;
   cursor: pointer;
   user-select: none;
@@ -2717,21 +2929,449 @@ html[data-sweep="light"] .nav-cta {
 }
 
 @media (hover: hover) {
-  .home kbd.key:not(.shot-hint > .key):hover {
+  .home kbd.key:hover {
     transform: translateY(2px);
     box-shadow: 0 calc(var(--depth, 3px) - 2px) 0 var(--ink);
   }
 }
 
-.home kbd.key:not(.shot-hint > .key).down,
-.home kbd.key:not(.shot-hint > .key):active {
+.home kbd.key.down,
+.home kbd.key:active {
   transform: translateY(var(--depth, 3px));
   box-shadow: 0 0 0 var(--ink);
   transition-duration: 0.04s;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home kbd.key:not(.shot-hint > .key) {
+  .home kbd.key {
     transition: none;
   }
+}
+
+/* ---------- Zippy's icons (Icon.js), instead of emojis ----------
+   An outline in the text colour over flat Zippy colours. 1em square: they take
+   the size of the text around them. */
+.zi {
+  width: 1em;
+  height: 1em;
+  overflow: visible;
+  vertical-align: -0.16em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.zi .k { fill: currentColor; stroke: none; }
+.zi .w { fill: #fff; }
+.zi .hl { stroke: #fff; stroke-width: 1.4; }
+.zi .y { fill: var(--yellow); }
+.zi .p { fill: var(--pink); }
+.zi .s { fill: var(--sky); }
+.zi .g { fill: var(--green); }
+.zi .r { fill: #ff7a6b; }
+.zi .o { fill: #ffb066; }
+.zi .l { fill: #b9a6ff; }
+
+/* next to words: a little bigger than the letters */
+.reason .zi,
+.form-thanks .zi,
+.copy-link .zi,
+.desk-note b .zi,
+.guide-end .zi {
+  font-size: 1.25em;
+  vertical-align: -0.24em;
+}
+
+/* ---------- Home hero: keys to play with (HeroShot.js) ---------- */
+
+.shot .look-vc-btn {
+  padding: 0;
+  border: none;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.play-keys {
+  position: relative;
+  z-index: 4;
+  width: fit-content;
+  max-width: 100%;
+  margin: 14px 0 0 auto;
+  padding: 24px 20px 14px;
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: 0 14px 36px rgba(10, 20, 80, 0.3);
+  color: var(--ink);
+  text-align: center;
+}
+
+.play-badge {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--yellow);
+  font-size: 14px;
+  font-weight: 900;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.play-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.play-key {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  min-width: 84px;
+  padding: 4px;
+  border: none;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+.play-key .key {
+  --depth: 5px;
+  min-width: 52px;
+  height: 46px;
+  border-width: 3px;
+  border-radius: 12px;
+  font-size: 20px;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+}
+
+.play-key.down .key {
+  background: var(--yellow);
+  box-shadow: 0 0 0 var(--ink);
+  transform: translateY(5px);
+}
+
+.play-label {
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.play-keys p {
+  margin: 8px 0 0;
+  color: #6b665d;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* ---------- Practice page (hello/) ---------- */
+
+.page-hello {
+  max-width: 1080px;
+}
+
+.hello-head {
+  margin: 6px 0 22px;
+}
+
+.hello-head h1 {
+  margin: 0;
+  font-size: clamp(38px, 6vw, 60px);
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1.05;
+}
+
+.hello-head p {
+  max-width: 620px;
+  margin: 12px 0 0;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.hello-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.hello-video {
+  position: relative;
+  align-self: start;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #7cc4f5;
+  box-shadow: 0 18px 40px rgba(20, 20, 60, 0.22);
+}
+
+.hello-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.hello-video .look-vc {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hello-video .look-vc-btn {
+  padding: 0;
+  border: none;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.hello-jobs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hello-jobs li {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 13px;
+  padding: 9px 14px;
+  border-radius: 18px;
+  background: var(--white);
+  transition: background-color 0.25s ease;
+}
+
+.hello-jobs li.done {
+  background: #e2f7e8;
+}
+
+.hello-jobs .key {
+  --depth: 4px;
+  flex: none;
+  width: 44px;
+  height: 42px;
+  margin: 0;
+  padding: 0;
+  border-width: 2.5px;
+  border-radius: 11px;
+  font-size: 19px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+}
+
+.hello-jobs .key.down {
+  background: var(--yellow);
+  box-shadow: 0 0 0 var(--ink);
+  transform: translateY(4px);
+}
+
+.hello-hand {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  font-size: 32px;
+}
+
+.hello-job {
+  flex: 1;
+  line-height: 1.25;
+}
+
+.hello-job b {
+  display: block;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.hello-job small {
+  color: #6b665d;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.hello-tick {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border: 2.5px solid #d9d4c8;
+  border-radius: 50%;
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.done .hello-tick {
+  border-color: #157a3f;
+  background: #157a3f;
+}
+
+.hello-progress {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 18px;
+  padding: 14px 22px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.hello-progress img {
+  width: 104px;
+  padding: 6px;
+  border-radius: 18px;
+  background: #7cc4f5; /* his arms and legs are dark */
+}
+
+.hello-progress > div:not(.hello-confetti) {
+  flex: 1;
+}
+
+.hello-progress b {
+  display: block;
+  color: var(--yellow);
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.hello-progress span {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.hello-bar {
+  height: 10px;
+  margin-top: 9px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.hello-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 10px;
+  background: var(--yellow);
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hello-confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hello-confetti i {
+  position: absolute;
+  top: -14px;
+  width: 9px;
+  height: 13px;
+  border-radius: 2px;
+  animation: hello-fall 1.9s ease-in both;
+}
+
+@keyframes hello-fall {
+  to {
+    opacity: 0.2;
+    transform: translateY(170px) rotate(var(--turn));
+  }
+}
+
+.hello-get {
+  margin-top: 18px;
+  padding: 20px 24px;
+}
+
+.hello-get > b {
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.hello-get > p {
+  margin: 4px 0 16px;
+}
+
+.hello-end {
+  max-width: 760px;
+  margin: 22px 0 10px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+@media (max-width: 860px) {
+  .hello-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .play-keys {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .play-keys {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .play-key {
+    min-width: 72px;
+  }
+
+  .play-label {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hello-confetti {
+    display: none;
+  }
+
+  .hello-bar i,
+  .hello-jobs li,
+  .hello-jobs .key,
+  .play-key .key {
+    transition: none;
+  }
+}
+
+/* Customize page, "Keys only": nothing until a key is pressed */
+.look-vc.keys {
+  padding: 0 5px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.look-vc.keys.shown {
+  opacity: 1;
 }

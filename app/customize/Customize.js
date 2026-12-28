@@ -2,7 +2,7 @@
 
 // The interactive part of /customize: click an option to see it, like in the
 // popup. The icons are the extension's own (made by scripts/make-look-icons.mjs).
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ICONS from "./icons.json";
 
 // A row of choices with one selected, like the popup's sliding buttons.
@@ -25,11 +25,12 @@ function Choice({ label, options, value, onChange }) {
   );
 }
 
-// A copy of the on-video controls. size: "full" | "simple" | "mini";
+// A copy of the on-video controls. size: "full" | "simple" | "mini" | "keys"
+// (hidden unless shown, like right after a key press);
 // light: the frosted white style.
-function Controls({ size = "full", light = false, speed = "1.75x", left = "7:19 left" }) {
+function Controls({ size = "full", light = false, speed = "1.75x", left = "7:19 left", shown = false }) {
   return (
-    <div className={`look-vc ${size} ${light ? "light" : ""}`} aria-hidden="true">
+    <div className={`look-vc ${size} ${light ? "light" : ""} ${shown ? "shown" : ""}`} aria-hidden="true">
       {size === "full" && <span className="look-vc-left">{left}</span>}
       <span className="look-vc-btn">−</span>
       <span className="look-vc-speed">{speed}</span>
@@ -55,6 +56,7 @@ const SIZE_TEXT = {
   full: "Everything: how long is left at your speed, − and +, and the speed. This is the default.",
   simple: "Just − speed +. Without the time left it's smaller, and changing speed is still one click.",
   mini: "Only the speed. Hover over it (try it on the video) and − and + slide out.",
+  keys: "Nothing on the picture until you press a key. Then the controls show for a moment. Press ] or [ to try it.",
 };
 
 export default function Customize() {
@@ -63,6 +65,26 @@ export default function Customize() {
   const [popup, setPopup] = useState("light");
   const [style, setStyle] = useState("dark");
   const [size, setSize] = useState("full");
+  const [keySpeed, setKeySpeed] = useState(1.75); // "Keys only": ] and [ show the controls for a moment
+  const [keyShown, setKeyShown] = useState(false);
+
+  useEffect(() => {
+    if (size !== "keys") return;
+    let timer;
+    function onKey(e) {
+      if ((e.key !== "[" && e.key !== "]") || e.ctrlKey || e.metaKey || e.altKey) return;
+      setKeySpeed((s) => Math.min(16, Math.max(0.25, s + (e.key === "]" ? 0.25 : -0.25))));
+      setKeyShown(true);
+      clearTimeout(timer);
+      timer = setTimeout(() => setKeyShown(false), 900);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      clearTimeout(timer);
+      setKeyShown(false);
+    };
+  }, [size]);
 
   const all = [...ICONS.colours, ...ICONS.fun];
   const colourName = (all.find(([id]) => id === colour) || all[0])[1];
@@ -194,25 +216,26 @@ export default function Customize() {
 
       {/* ---------- Controls size ---------- */}
       <section id="size" className="guide-section card guide-card">
-        <h2>Controls size: full, simple or mini</h2>
+        <h2>Controls size: full, simple, mini or keys only</h2>
         <p>{SIZE_TEXT[size]}</p>
         <Choice
           label="Controls size"
-          options={[["full", "Full"], ["simple", "Simple"], ["mini", "Mini"]]}
+          options={[["full", "Full"], ["simple", "Simple"], ["mini", "Mini"], ["keys", "Keys only"]]}
           value={size}
           onChange={setSize}
         />
         <div className="look-videos">
-          <Video caption={size === "mini" ? "Hover over the speed" : "Dark style"}>
-            <Controls size={size} />
+          <Video caption={size === "mini" ? "Hover over the speed" : size === "keys" ? "Press ] or [" : "Dark style"}>
+            <Controls size={size} speed={keySpeed.toFixed(2) + "x"} shown={keyShown} />
           </Video>
           <Video bright caption="Light style">
-            <Controls size={size} light />
+            <Controls size={size} light speed={keySpeed.toFixed(2) + "x"} shown={keyShown} />
           </Video>
         </div>
         <p className="note">
           <b>Small videos</b>, like YouTube&apos;s homepage previews, Shorts and the miniplayer, always get
-          the mini version at the top centre, so the controls don&apos;t cover the picture. The time left
+          the mini version at the top centre, so the controls don&apos;t cover the picture (or nothing at all
+          with keys only). The time left
           is always in the popup&apos;s <b>This video</b> card.
         </p>
         <div className="look-videos smalls">

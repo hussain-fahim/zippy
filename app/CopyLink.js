@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Icon from "./Icon";
 
 // "Copy link" on phones, so people can send the Zippy website to their computer.
 export default function CopyLink() {
@@ -19,7 +20,13 @@ export default function CopyLink() {
 
   return (
     <button type="button" className="copy-link" onClick={copy}>
-      {copied ? "Copied ✓" : "🔗 Copy link"}
+      {copied ? (
+        "Copied ✓"
+      ) : (
+        <>
+          <Icon name="link" /> Copy link
+        </>
+      )}
     </button>
   );
 }

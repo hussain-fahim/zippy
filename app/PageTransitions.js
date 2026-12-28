@@ -25,6 +25,7 @@ const PAGE_COLOURS = {
   "/feedback": "sky",
   "/privacy": "sky",
   "/goodbye": "sky",
+  "/hello": "sky",
 };
 
 const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;

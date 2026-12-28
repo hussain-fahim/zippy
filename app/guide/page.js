@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { STORE_LINKS } from "../store-links";
 import { pageMeta } from "../site";
+import Icon from "../Icon";
 
 export const metadata = pageMeta(
   "How to use Zippy",
@@ -35,24 +36,25 @@ const CONTENTS = [
   ["zip", "Hold Z to zip"],
   ["favourite", "Favourite speed"],
   ["skip", "Skip back and forward"],
+  ["fit", "Fit it in"],
   ["default", "Default speed"],
   ["move", "Move the controls"],
   ["look", "Make it yours"],
-  ["sites", "Turn off on a site"],
+  ["sites", "Choose your sites"],
   ["saved", "Time saved"],
   ["tips", "Tips"],
   ["faq", "FAQ"],
 ];
 
 const MILESTONES = [
-  ["☕", "A coffee break", "5 minutes"],
-  ["📺", "A TV episode", "22 minutes"],
-  ["🎬", "A whole movie", "2 hours"],
-  ["💼", "A full workday", "8 hours"],
-  ["✈️", "A long flight", "14 hours"],
-  ["🌍", "A whole day", "24 hours"],
-  ["🏕️", "A long weekend", "3 days"],
-  ["🗓️", "A whole week", "7 days"],
+  ["coffee", "A coffee break", "5 minutes"],
+  ["tv", "A TV episode", "22 minutes"],
+  ["movie", "A whole movie", "2 hours"],
+  ["workday", "A full workday", "8 hours"],
+  ["flight", "A long flight", "14 hours"],
+  ["day", "A whole day", "24 hours"],
+  ["weekend", "A long weekend", "3 days"],
+  ["week", "A whole week", "7 days"],
 ];
 
 const FAQ = [
@@ -66,7 +68,7 @@ const FAQ = [
       <>
         Yes. Open Zippy, go to the <b>Sites</b> tab and flip the switch for the site you&apos;re on, or
         type in any site. Zippy then stays completely out of the way there. See{" "}
-        <a href="#sites">Turn Zippy off on a site</a>.
+        <a href="#sites">Choose where Zippy works</a>.
       </>
     ),
   },
@@ -89,6 +91,16 @@ const FAQ = [
     ),
   },
   {
+    q: "Can I speed up live streams?",
+    a: (
+      <>
+        Not while you&apos;re watching live: a stream can&apos;t go faster than it&apos;s happening. The
+        controls show <b>LIVE</b> and the video stays at 1x. Go back in the stream (if the site lets you)
+        and your speed comes back, so you can catch up. When you reach live again, it&apos;s 1x.
+      </>
+    ),
+  },
+  {
     q: "Why does the sound go quiet at very high speeds?",
     a: (
       <>
@@ -104,6 +116,15 @@ const FAQ = [
       <>
         Nothing: Zippy notices when a new video starts and puts your speed back. If you want every
         video to start faster, set a <a href="#default">default speed</a>.
+      </>
+    ),
+  },
+  {
+    q: "I've just added Zippy and nothing shows on my video.",
+    a: (
+      <>
+        The tab was open before Zippy was, so it needs a refresh. Open Zippy and press <b>Refresh this
+        tab</b>, or refresh the page yourself. It&apos;s the same after an update.
       </>
     ),
   },
@@ -233,7 +254,8 @@ export default function GuidePage() {
             <h3>Play any video</h3>
             <p>
               That&apos;s it. The first time you open Zippy, a quick four-step welcome lets you pick a
-              starting speed and your look, shows you the keys, and reminds you to pin it.
+              starting speed and your look, shows you the keys, and reminds you to pin it. Want to
+              practise? <Link href="/hello">Try the keys on our video</Link>.
             </p>
           </li>
         </ol>
@@ -258,7 +280,8 @@ export default function GuidePage() {
               </li>
               <li>
                 <b>Time left</b> on the left is how long the rest of the video takes at that speed, not
-                at normal speed.
+                at normal speed. Tap it to see when you&apos;ll finish, like &quot;Ends 21:42&quot;, and
+                again to see where you are in the video. Zippy remembers which one you like.
               </li>
             </ul>
             <p>
@@ -313,6 +336,10 @@ export default function GuidePage() {
           When you press a key, the controls pop up for a moment so you can see the new speed. If there
           are several videos, the one under your mouse changes.
         </p>
+        <p>
+          Forgot one? Press <Key>h</Key> while watching and a card on the video shows all your keys,
+          including any you&apos;ve changed. Press <Key>h</Key> again, or Escape, to close it.
+        </p>
         <p className="note">
           <b>Change any key:</b> open Zippy, go to the <b>Keys</b> tab, click a key and press the one you
           want. Zippy tells you if two actions would share the same key.
@@ -331,6 +358,10 @@ export default function GuidePage() {
             <ul className="dots">
               <li>
                 Want it gentler or faster? Pick <b>4x</b>, <b>6x</b> or <b>9x</b> under <b>Zip speed</b> in the Keys tab.
+              </li>
+              <li>
+                <b>Hands-free:</b> tap <Key>z</Key> twice, quickly, and it keeps zipping. A little padlock
+                shows on the controls. Tap <Key>z</Key> once more to land.
               </li>
               <li>Zipping only works while the video is playing. Pausing ends it.</li>
               <li>
@@ -408,6 +439,31 @@ export default function GuidePage() {
         </div>
       </section>
 
+      {/* ---------- Fit it in ---------- */}
+      <section id="fit" className="guide-section card guide-card">
+        <h2>Short on time? Fit it in</h2>
+        <p>
+          Got 25 minutes and a 40-minute video? Tell Zippy how long you&apos;ve got and it works out the
+          speed.
+        </p>
+        <ul className="dots">
+          <li>
+            Press <Key>h</Key> on the video and choose <b>Short on time? Fit it in</b>, or press{" "}
+            <b>Fit it in</b> in the popup&apos;s <b>This video</b> card.
+          </li>
+          <li>
+            Slide to the minutes you have. Zippy shows the speed and the time you&apos;ll finish. Press{" "}
+            <b>Play</b> and you&apos;re off.
+          </li>
+          <li>
+            Paused for a bit? Zippy speeds up slightly when you carry on, so you still finish on time.
+            Change the speed yourself and it leaves it to you.
+          </li>
+          <li>If you&apos;d need more than 3x, Zippy says so, and how far you&apos;d get at 2x instead.</li>
+        </ul>
+        <p>It&apos;s for videos with at least 2 minutes to go, and not for live streams.</p>
+      </section>
+
       {/* ---------- Default speed ---------- */}
       <section id="default" className="guide-section card guide-card">
         <h2>Default speed and step size</h2>
@@ -426,7 +482,16 @@ export default function GuidePage() {
           </li>
           <li>
             <b>This video</b>, at the top, shows the video playing in your tab: its speed, how long is
-            left at that speed, how much quicker that is than 1x, and the time saved on it so far.
+            left at that speed, how much quicker that is than 1x, and the time saved on it so far. With no
+            video playing, it teaches you a trick instead.
+          </li>
+          <li>
+            <b>On a YouTube playlist</b>, Zippy adds up how long the whole thing takes at your speed. Tap
+            another speed to compare. Long playlists load as you scroll, so scroll down to count them all.
+          </li>
+          <li>
+            <b>The sky</b> behind Zippy follows your day: sunrise, midday, sunset and stars, by your
+            computer&apos;s clock.
           </li>
         </ul>
       </section>
@@ -440,8 +505,8 @@ export default function GuidePage() {
           another.
         </p>
         <p className="note">
-          <b>Put them back:</b> open Zippy, go to the <b>Style</b> tab and click <b>Move back</b>, next to
-          Controls position.
+          <b>Put them back:</b> open Zippy, go to the <b>Settings</b> tab and click <b>Move back</b>, next to
+          Position. Changed your mind? <b>Undo</b> shows for five seconds.
         </p>
       </section>
 
@@ -449,24 +514,34 @@ export default function GuidePage() {
       <section id="look" className="guide-section card guide-card">
         <h2>Make it yours</h2>
         <p>
-          Open Zippy and go to the <b>Style</b> tab. Tapping the <b>Zippy logo</b> at the top left
-          opens it too.
+          Open Zippy and go to the <b>Settings</b> tab. It&apos;s grouped by where you see the change: on
+          the video, on YouTube, and the popup and icon.
         </p>
         <ul className="dots">
           <li>
             <b>Your icon:</b> fast-forward arrows or a Z, in 12 colours or 6 fun styles. Your toolbar
-            button changes to match, and the popup takes on your icon&apos;s colours.
+            button changes to match, and the popup takes on your icon&apos;s colours. Tap
+            the <b>Zippy logo</b> at the top left to go straight there.
           </li>
           <li>
             <b>Popup:</b> light, dark, or auto to follow your computer. The sun/moon button at the top
             right of the popup switches between light and dark too.
           </li>
           <li>
-            <b>Controls:</b> the on-video controls in dark glass, frosted white, or auto.
+            <b>Colour:</b> the on-video controls in dark glass, frosted white, or auto.
           </li>
           <li>
-            <b>Size:</b> full (with the time left), simple (just − speed +), or mini (just the speed:
-            hover over it for − and +).
+            <b>Size:</b> full (with the time left), simple (just − speed +), mini (just the speed:
+            hover over it for − and +) or keys only (nothing on the video until you press a key).
+          </li>
+          <li>
+            <b>Opacity:</b> make the controls see-through, from 30% to fully solid. They turn solid
+            while your mouse is on them, so − and + are always easy to see.
+          </li>
+          <li>
+            <b>Real video lengths</b> shows how long each YouTube video takes at your{" "}
+            <a href="#default">default speed</a>, on its picture: 24:10 becomes 13:49 at 1.75x. It&apos;s off
+            until you switch it on, and needs a default speed other than 1x.
           </li>
           <li>
             <b>Reduce animations</b> calms everything down: no running, bouncing or sliding. Zippy also
@@ -480,7 +555,7 @@ export default function GuidePage() {
 
       {/* ---------- Turn off on a site ---------- */}
       <section id="sites" className="guide-section card guide-card">
-        <h2>Turn Zippy off on a site</h2>
+        <h2>Choose where Zippy works</h2>
         <p>
           Don&apos;t want Zippy on a particular site? Click the Zippy icon in your toolbar and open the{" "}
           <b>Sites</b> tab.
@@ -498,6 +573,11 @@ export default function GuidePage() {
             <b>Changed your mind?</b> Press <b>×</b> next to a site in the list, or <b>Turn on</b> at the
             top of the popup, and Zippy is back.
           </li>
+          <li>
+            <b>Only want it on a few sites?</b> Choose <b>Only on</b> at the top of the tab and add them.
+            Zippy then does nothing at all anywhere else. Each choice keeps its own list, so you can switch
+            between them.
+          </li>
         </ul>
         <p>
           On a turned-off site, videos play just as the site made them: no controls, and Zippy leaves
@@ -511,7 +591,8 @@ export default function GuidePage() {
         <h2>Time saved</h2>
         <p>
           Whenever you watch faster than 1x, Zippy adds up the time you didn&apos;t have to spend. Watch
-          10 minutes of video at 2x and you&apos;ve saved 5 minutes. Open the <b>Saved</b> tab to see:
+          10 minutes of video at 2x and you&apos;ve saved 5 minutes. Silent looping clips, like moving
+          backgrounds, don&apos;t count. Open the <b>Saved</b> tab to see:
         </p>
         <ul className="dots">
           <li>
@@ -527,11 +608,9 @@ export default function GuidePage() {
         </ul>
         <p>As your total grows, Zippy celebrates milestones with you:</p>
         <div className="milestones">
-          {MILESTONES.map(([emoji, name, time]) => (
+          {MILESTONES.map(([icon, name, time]) => (
             <div className="milestone" key={name}>
-              <span className="milestone-emoji" aria-hidden="true">
-                {emoji}
-              </span>
+              <Icon name={icon} className="milestone-icon" />
               <b>{name}</b>
               <span>{time}</span>
             </div>
@@ -583,7 +662,7 @@ export default function GuidePage() {
       <p className="guide-end">
         Still stuck, or got an idea? <Link href="/feedback">Tell us</Link>.
         <br />
-        Happy zipping! 🕶️
+        Happy zipping! <Icon name="sunglasses" />
       </p>
     </main>
   );

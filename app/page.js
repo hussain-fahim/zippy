@@ -2,6 +2,7 @@ import Link from "next/link";
 import HeroShot from "./HeroShot";
 import HomeKeys from "./HomeKeys";
 import { HeroStoreButtons, FinalStoreButtons } from "./stores";
+import Icon from "./Icon";
 
 const STEPS = [
   ["Add Zippy", "One click from your browser's add-on store. Pin it to your toolbar."],
@@ -21,10 +22,10 @@ const ICONS = [
 ];
 
 const PROMISES = [
-  ["🔒", "No data collected", "Nothing is ever sent anywhere."],
-  ["👤", "No account", "Install it and go."],
-  ["🧾", "One permission", "Just storage, for your settings."],
-  ["🪶", "Light", "Does almost nothing until a video plays."],
+  ["lock", "No data collected", "Nothing is ever sent anywhere."],
+  ["person", "No account", "Install it and go."],
+  ["shield", "One permission", "Just storage, for your settings."],
+  ["feather", "Light", "Does almost nothing until a video plays."],
 ];
 
 export default function Home() {
@@ -36,8 +37,8 @@ export default function Home() {
       <section className="home-hero">
         <div className="home-wrap hero-grid">
           <div className="hero-copy">
-            <Link className="hero-badge" href="/whats-new#v1-7-0">
-              <b>NEW</b> Version 1.7: skip with the arrow keys →
+            <Link className="hero-badge" href="/whats-new#v1-8-0">
+              <b>NEW</b> Version 1.8: zip hands-free →
             </Link>
             <h1>
               Watch videos at <span className="yellow">your</span> speed.
@@ -71,7 +72,7 @@ export default function Home() {
           </div>
           <div className="fact">
             <b>18 icon styles</b>
-            <span>plus light, dark and 3 sizes</span>
+            <span>plus light, dark and 4 sizes</span>
           </div>
           <div className="fact">
             <b>0 data</b>
@@ -124,7 +125,7 @@ export default function Home() {
             </p>
             <ul className="home-points">
               <li>Dark glass or frosted white</li>
-              <li>Full, simple or mini</li>
+              <li>Full, simple, mini or keys only</li>
               <li>Shrinks to a badge on small videos</li>
             </ul>
             <Link className="home-more" href="/guide#controls">
@@ -158,6 +159,9 @@ export default function Home() {
               <li>
                 Skip back or forward with <kbd className="key arrow">←</kbd> <kbd className="key arrow">→</kbd>
               </li>
+              <li>
+                Forgot one? Press <kbd className="key">h</kbd> to see them all
+              </li>
               <li>Change any key in the popup</li>
               <li>Works in fullscreen</li>
               <li>Ignores you while you&apos;re typing</li>
@@ -172,7 +176,7 @@ export default function Home() {
           <div className="home-vis vis-sky">
             <img
               className="vis-popup"
-              src="/looks/popup-saved.png"
+              src="/looks/popup-saved-tab.png"
               alt="Zippy's Saved tab: 2h 46m saved this week, shown as a chart"
             />
           </div>
@@ -221,9 +225,9 @@ export default function Home() {
             </p>
           </div>
           <div className="promise-grid">
-            {PROMISES.map(([emoji, title, text]) => (
+            {PROMISES.map(([icon, title, text]) => (
               <div key={title} className="promise-card">
-                <span aria-hidden="true">{emoji}</span>
+                <Icon name={icon} />
                 <b>{title}</b>
                 <small>{text}</small>
               </div>

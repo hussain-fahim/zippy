@@ -3,11 +3,12 @@
 // The feedback form: a problem, an idea, or anything else. Sends to /api/feedback,
 // which passes it on to FEEDBACK_WEBHOOK_URL.
 import { useEffect, useState } from "react";
+import Icon from "../Icon";
 
 const TOPICS = [
-  ["problem", "🐞 Something's not working"],
-  ["idea", "💡 An idea or wish"],
-  ["other", "💬 Something else"],
+  ["problem", "bug", "Something's not working"],
+  ["idea", "bulb", "An idea or wish"],
+  ["other", "speech", "Something else"],
 ];
 
 const BROWSERS = [
@@ -72,7 +73,7 @@ export default function FeedbackForm() {
   if (state === "sent") {
     return (
       <div className="form-sent">
-        <p className="form-thanks">Thank you! We read every message. 💛</p>
+        <p className="form-thanks">Thank you! We read every message. <Icon name="heart" /></p>
         <button type="button" className="text-button" onClick={another}>
           Send another
         </button>
@@ -83,10 +84,10 @@ export default function FeedbackForm() {
   return (
     <form className="goodbye-form feedback-form" onSubmit={send}>
       <div className="reason-list" role="radiogroup" aria-label="What's it about?">
-        {TOPICS.map(([id, label]) => (
+        {TOPICS.map(([id, icon, label]) => (
           <label key={id} className={topic === id ? "reason on" : "reason"}>
             <input type="radio" name="topic" checked={topic === id} onChange={() => setTopic(id)} />
-            {label}
+            <Icon name={icon} /> {label}
           </label>
         ))}
       </div>

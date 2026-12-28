@@ -12,6 +12,113 @@ export const metadata = pageMeta(
 // extension's STORE_LISTING.md.
 const VERSIONS = [
   {
+    version: "1.8.0",
+    date: "December 2026",
+    intro: "Zip hands-free, fit a video into the time you've got, and choose just the sites you want.",
+    highlights: [
+      {
+        title: "Short on time? Fit it in",
+        text: (
+          <>
+            Got 25 minutes and a 40-minute video? Say how long you&apos;ve got and Zippy works out the speed,
+            and when you&apos;ll finish. Press H on the video, or Fit it in on the popup&apos;s Speed tab.{" "}
+            <Link href="/guide#fit">How it works</Link>.
+          </>
+        ),
+        image: "/whats-new/fit.jpg",
+        alt: "A card on a video: 42 minutes to go, I've got 25 minutes, 1.68x, you'll finish at 22:05",
+      },
+      {
+        title: "Know how long it really takes",
+        text: (
+          <>
+            See how long each YouTube video takes at your default speed, right on its picture, before you
+            click: 24:10 becomes 13:49 at 1.75x. It&apos;s off until you switch on Real video lengths in the
+            Settings tab, and needs a default speed other than 1x. <Link href="/guide#look">How it works</Link>.
+          </>
+        ),
+        image: "/whats-new/lengths.jpg",
+        alt: "Four video pictures, each with its usual length crossed out and a shorter one beside it, at a default speed of 1.75x",
+      },
+      {
+        title: "How long will this playlist take?",
+        text: (
+          <>
+            Open Zippy on a YouTube playlist and the Speed tab adds the whole thing up at your speed, with
+            the time you&apos;d save. Tap another speed to compare. Long playlists load as you scroll, so
+            scroll down to count them all. <Link href="/guide#default">How it works</Link>.
+          </>
+        ),
+        image: "/whats-new/playlist.jpg",
+        alt: "The popup on a playlist of 16 videos: 3h 1m becomes 2h 1m at 1.5x, saving 1h",
+      },
+      {
+        title: "Zip hands-free",
+        text: (
+          <>
+            Tap Z twice and the video keeps zipping, with a little padlock on the controls. Tap Z once more
+            to land. Holding Z still works just as before. <Link href="/guide#zip">More about zipping</Link>.
+          </>
+        ),
+        image: "/whats-new/hands-free.jpg",
+        alt: "The controls zipping at 6x with a padlock, and the Z key tapped twice",
+      },
+      {
+        title: "See your keys with H",
+        text: (
+          <>
+            Forgot a shortcut? Press H while watching a video and a card shows all your keys, including any
+            you&apos;ve changed. Press H again, Escape or click to close it.{" "}
+            <Link href="/guide#keys">The keys</Link>.
+          </>
+        ),
+        image: "/whats-new/keys-card.jpg",
+        alt: "A video showing Zippy's keys card, listing every shortcut",
+      },
+      {
+        title: "Only on the sites you choose",
+        text: (
+          <>
+            The Sites tab now has two ways to work: everywhere except the sites you list, or only on the
+            ones you pick. <Link href="/guide#sites">Choose your sites</Link>.
+          </>
+        ),
+        image: "/whats-new/sites.jpg",
+        alt: "The Sites tab set to Only on, with youtube.com and coursera.org in the list",
+      },
+      {
+        title: "Live streams stay live",
+        text: (
+          <>
+            While you&apos;re watching live, the controls show LIVE and the video stays at 1x: it can&apos;t
+            go faster than live. Go back in the stream and your speed comes back.
+          </>
+        ),
+        image: "/whats-new/live.jpg",
+        alt: "Two videos: one watching live with the LIVE tag at 1x, one gone back 5 minutes at 1.50x",
+      },
+    ],
+    more: [
+      "Tap the time on the controls to see when you'll finish, like \"Ends 21:42\", or where you are in the video",
+      "Keys only: a fourth size that keeps the video clear until you press a key (Settings tab → Size)",
+      "Opacity: make the on-video controls see-through, from 30% to solid (Settings tab → On the video). They turn solid while your mouse is on them",
+      "The Style tab is now Settings, grouped by where you see the change: on the video, on YouTube, and the popup and icon. Tap the Zippy logo to go straight to choosing your icon",
+      "Undo: restored the defaults, moved the controls back or changed your sites by mistake? You have five seconds to undo it",
+      "The sky behind Zippy follows your day, from sunrise to stars",
+      "With no video playing, the Speed tab teaches you a trick",
+      "New to Zippy? A practice page opens after you add it, with a real video to try the keys on. You can play on the home page too",
+      "Zippy's own icons in place of emojis, in the Saved tab, the welcome steps and the \"New in\" button, so they look the same on every computer",
+    ],
+    fixes: [
+      "On pages with certain pictures in Chrome, Zippy could stop looking for videos too early, so the controls sometimes didn't appear",
+      "Time saved no longer counts silent looping clips, like moving backgrounds. Zippy leaves them alone",
+      "\"Restore defaults\" only changes your keys and speeds. It used to turn Reduce animations off too",
+      "Tabs that were already open when you added or updated Zippy: the popup now offers to refresh them, instead of saying Zippy can't run there",
+      "Small words in the popup are bigger, and the hard-to-read ones are darker",
+      "The keys card is read out by screen readers",
+    ],
+  },
+  {
     version: "1.7.0",
     date: "December 2026",
     intro: "Skip back and forward with the arrow keys, as far as you like.",
@@ -128,7 +235,7 @@ const VERSIONS = [
       {
         title: "A new Saved tab",
         text: "Your week as a chart (hover a day to see its time), how you compare with last week, what your time is worth (\"That's 7 TV episodes\"), and your next milestone.",
-        image: "/whats-new/3-milestones.jpg",
+        image: "/whats-new/milestones.jpg",
         alt: "The Saved tab with the week's chart",
       },
     ],
@@ -168,7 +275,7 @@ const VERSIONS = [
       {
         title: "Hold Z to zip",
         text: "Hold Z to rush through slow parts at 5x, and let go to carry on at your own speed.",
-        image: "/whats-new/5-zip.jpg",
+        image: "/whats-new/zip.jpg",
         alt: "Zipping through a video at 5x",
       },
     ],
