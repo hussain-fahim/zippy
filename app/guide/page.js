@@ -40,6 +40,7 @@ const CONTENTS = [
   ["default", "Default speed"],
   ["move", "Move the controls"],
   ["look", "Make it yours"],
+  ["data", "Your data"],
   ["sites", "Choose your sites"],
   ["saved", "Time saved"],
   ["tips", "Tips"],
@@ -163,7 +164,8 @@ const FAQ = [
     a: (
       <>
         Your speeds, step size, keys, look and turned-off sites do, if you&apos;re signed in to Firefox or Chrome with sync
-        turned on. Your time-saved stats stay on each computer.
+        turned on. Your time saved can come too: switch it on in the Settings tab, under{" "}
+        <a href="#data">Your data</a>.
       </>
     ),
   },
@@ -276,7 +278,8 @@ export default function GuidePage() {
                 <a href="#default">pick another</a>.
               </li>
               <li>
-                <b>The speed</b> in the middle is the speed you&apos;re watching at.
+                <b>The speed</b> in the middle is the speed you&apos;re watching at. Click it to pick
+                another: each one shows how long you&apos;d have left, and you can type any speed.
               </li>
               <li>
                 <b>Time left</b> on the left is how long the rest of the video takes at that speed, not
@@ -551,6 +554,30 @@ export default function GuidePage() {
         <p className="note">
           <b>See them all:</b> <Link href="/customize">try every look</Link> before you pick one.
         </p>
+      </section>
+
+      {/* ---------- Your data ---------- */}
+      <section id="data" className="guide-section card guide-card">
+        <h2>Your data</h2>
+        <p>
+          Open the <b>Settings</b> tab, scroll down and tap <b>Everything Zippy keeps</b>. It lists it all in
+          plain words. It&apos;s kept by your browser, and we can&apos;t see any of it.
+        </p>
+        <ul className="dots">
+          <li>
+            <b>Take my time saved to my other computers</b> uses your browser&apos;s own sync, so it needs
+            to be turned on in your browser. Each computer counts its own time and Zippy adds them up. It&apos;s
+            off until you switch it on.
+          </li>
+          <li>
+            <b>Save a copy</b> puts everything in a small file. <b>Load a copy</b> brings it back, on this
+            computer or another one. It replaces what&apos;s there.
+          </li>
+          <li>
+            <b>Delete all of it</b> does just that, and asks first. Changed your mind? There&apos;s an Undo
+            for five seconds.
+          </li>
+        </ul>
       </section>
 
       {/* ---------- Turn off on a site ---------- */}

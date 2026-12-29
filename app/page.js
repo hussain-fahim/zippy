@@ -37,8 +37,8 @@ export default function Home() {
       <section className="home-hero">
         <div className="home-wrap hero-grid">
           <div className="hero-copy">
-            <Link className="hero-badge" href="/whats-new#v1-8-0">
-              <b>NEW</b> Version 1.8: zip hands-free →
+            <Link className="hero-badge" href="/whats-new#v1-9-0">
+              <b>NEW</b> Version 1.9: click the speed →
             </Link>
             <h1>
               Watch videos at <span className="yellow">your</span> speed.

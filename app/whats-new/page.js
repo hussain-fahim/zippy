@@ -12,6 +12,53 @@ export const metadata = pageMeta(
 // extension's STORE_LISTING.md.
 const VERSIONS = [
   {
+    version: "1.9.0",
+    date: "December 2026",
+    intro: "Click the speed to change it, use Zippy in your language, and take your time saved with you.",
+    highlights: [
+      {
+        title: "Click the speed",
+        text: (
+          <>
+            The number on the video now opens your speeds, each with how long you&apos;d have left. Pick one,
+            or type any speed you like. <Link href="/guide#controls">The controls</Link>.
+          </>
+        ),
+        image: "/whats-new/menu.jpg",
+        alt: "The speeds open under the controls on a video: 1x to 2.5x, each with the time left, and a box to type any speed",
+      },
+      {
+        title: "Zippy speaks your language",
+        text: (
+          <>
+            Zippy now comes in Spanish, German, French, Portuguese and Japanese, as well as English. There&apos;s
+            nothing to set: it follows your browser&apos;s language.
+          </>
+        ),
+        image: "/whats-new/languages.jpg",
+        alt: "Zippy's popup in Spanish, French and Japanese",
+      },
+      {
+        title: "Your data, on one page",
+        text: (
+          <>
+            See everything Zippy keeps, in plain words: Settings tab, then Your data. Save a copy to a file, load
+            it back, or delete all of it. You can also take your time saved to your other computers.{" "}
+            <Link href="/guide#data">How it works</Link>.
+          </>
+        ),
+        image: "/whats-new/data.jpg",
+        alt: "The Your data page, listing the time saved, keys, positions and websites Zippy keeps",
+      },
+    ],
+    more: [
+      "Take your time saved to your other computers, using your browser's own sync. Off until you switch it on (Settings tab, Your data)",
+    ],
+    fixes: [
+      "With the Mini size or on small videos, the \"Fit it in\" button on the keys card (H) shows properly",
+    ],
+  },
+  {
     version: "1.8.0",
     date: "December 2026",
     intro: "Zip hands-free, fit a video into the time you've got, and choose just the sites you want.",

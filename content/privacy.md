@@ -4,9 +4,9 @@ Zippy does not collect, send or share any personal data.
 
 **What it stores, only on your own device or browser account**
 
-- **Settings**: default speed, favourite speed, step size, skip amount, shortcut keys, zip speed, your chosen icon and look (light or dark popup, the style and size of the on-video controls, what the time on them shows, real video lengths, reduce animations), and your lists of websites to turn Zippy off on, or to use it only on (for example `twitch.tv`). These are kept in the browser's sync storage, so they follow you to other computers signed in to the same Firefox or Chrome account. They are synced by your browser, never by us.
+- **Settings**: default speed, favourite speed, step size, skip amount, shortcut keys, zip speed, your chosen icon and look (light or dark popup, the style and size of the on-video controls, what the time on them shows, real video lengths, reduce animations, whether to share the time saved between your computers), and your lists of websites to turn Zippy off on, or to use it only on (for example `twitch.tv`). These are kept in the browser's sync storage, so they follow you to other computers signed in to the same Firefox or Chrome account. They are synced by your browser, never by us.
 - **Overlay positions**: where you dragged the speed overlay, per website (for example `www.youtube.com`). Stored locally.
-- **Time saved**: a running total plus per-day totals for the last 60 days, in seconds. Stored locally.
+- **Time saved**: a running total plus per-day totals for the last 60 days, in seconds. Stored locally. If you switch on "Take my time saved to my other computers" (Settings tab → Your data; it's off to start with), these numbers are also kept in the browser's sync storage, under a random name for each computer, so your computers can add them up. They are synced by your browser, never by us. Switching it off takes them out of the sync storage again; each computer keeps the numbers it already has.
 - **Small popup details**: the picture of your chosen toolbar icon, the tab you last opened, whether you've seen the welcome, which tip comes next, which milestones you've already celebrated, whether it has asked you for a review (it asks once), and (for two weeks after an update) the new version number, to show "New in" in the popup. Stored locally. After Zippy is added or updated, it also remembers which tabs were already open (just their numbers, not their addresses) until you close the browser, so it can offer to refresh them.
 
 **What it does not do**
@@ -32,6 +32,9 @@ Zippy does not collect, send or share any personal data.
 
 To find `<video>` elements and show the speed overlay on whatever site you're watching. The extension only reads and changes the video player on the page. Nothing from the page leaves your browser.
 
-**Removing your data**
+**Seeing, copying and removing your data**
 
-Uninstalling the extension deletes everything it stored.
+- The popup lists everything Zippy keeps: Settings tab → Your data.
+- "Save a copy" writes your settings, your lists of websites, overlay positions and time saved to a file on your computer. "Load a copy" reads one back. The file goes nowhere else.
+- "Delete all of it" deletes everything Zippy stored in this browser, and your settings and any shared time from the browser's sync storage. Time saved that your other computers counted themselves stays on them.
+- Uninstalling the extension deletes everything it stored on that computer.
